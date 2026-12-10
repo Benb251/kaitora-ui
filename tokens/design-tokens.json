@@ -1,0 +1,103 @@
+{
+  "project": "KAITORA",
+  "referenceResolution": {
+    "width": 2560,
+    "height": 1440,
+    "aspect": "16:9"
+  },
+  "safeArea": {
+    "desktop16x9": {
+      "top": 48,
+      "right": 64,
+      "bottom": 48,
+      "left": 64
+    },
+    "ultrawide21x9": {
+      "maxHudWidth": 2560,
+      "centerAnchor": true
+    },
+    "consoleTV": {
+      "overscanPercent": 5
+    }
+  },
+  "colors": {
+    "surface": {
+      "washiLight": "#F7EED7",
+      "washiMid": "#EAD8B6",
+      "washiWarm": "#DEC393",
+      "parchmentDialog": "#EDE2C8",
+      "panelDarkBronze": "#4A3121",
+      "panelDarkBronzeAlpha": "rgba(62, 38, 22, 0.88)",
+      "settingsRow": "#7C5842",
+      "settingsControlBg": "#322219",
+      "slotLocked": "#6B563B"
+    },
+    "accent": {
+      "goldBright": "#F5D993",
+      "goldHairline": "#D4AE66",
+      "goldDeep": "#9E7438",
+      "ctaOrangeStart": "#C86A28",
+      "ctaOrangeEnd": "#8C3B1A",
+      "ctaCrimsonStart": "#AE384B",
+      "ctaCrimsonEnd": "#7D2336",
+      "menuTealStart": "#278192",
+      "menuTealEnd": "#1B5E6F",
+      "questEmeraldStart": "#45B99C",
+      "questEmeraldEnd": "#1E6F64"
+    },
+    "semantic": {
+      "hpRed": "#D6422C",
+      "hpRedBright": "#F06A4E",
+      "mpBlue": "#2E4FA3",
+      "mpBlueBright": "#4C8BE8",
+      "statPositive": "#347B50",
+      "statPositiveLight": "#63C685",
+      "statHighlight": "#D99A3E",
+      "danger": "#C83B3B",
+      "vramUsed": "#F3EFE6",
+      "vramBudget": "#8F7D6C"
+    },
+    "text": {
+      "onParchmentPrimary": "#3D2618",
+      "onParchmentSecondary": "#6E523C",
+      "onDarkPrimary": "#FBF3E0",
+      "onDarkSecondary": "#D9C6A3",
+      "onDarkMuted": "#A89375",
+      "goldHeading": "#F3D388"
+    },
+    "rarity": {
+      "epicPink": "#B85C79",
+      "rareTeal": "#2E7A74",
+      "uncommonBlue": "#3B6C82",
+      "legendaryGold": "#D49A3A"
+    }
+  },
+  "typography": {
+    "displaySerif": "'Cormorant Garamond', 'Noto Serif', 'Times New Roman', Georgia, serif",
+    "bodySerif": "'Noto Serif', 'Times New Roman', Georgia, serif",
+    "calligraphyHero": "'Dancing Script', 'Playfair Display', Georgia, serif",
+    "numericTabular": "'Cinzel', 'Noto Serif', 'Times New Roman', serif",
+    "scalePx2560": {
+      "screenTitle": 34,
+      "ctaLabel": 42,
+      "sectionHeading": 32,
+      "menuButton": 30,
+      "statLabel": 28,
+      "body": 24,
+      "caption": 20,
+      "currencyValue": 26
+    }
+  },
+  "motion": {
+    "hoverMs": 140,
+    "pressMs": 80,
+    "screenTransitionMs": 280,
+    "easing": "cubic-bezier(0.22, 1, 0.36, 1)"
+  },
+  "engineExport": {
+    "coordinateOrigin": "top-left",
+    "units": "px",
+    "unityPixelsPerUnit": 100,
+    "unrealDrawAs": "Box (9-Slice)"
+  }
+}
