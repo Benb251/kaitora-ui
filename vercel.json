@@ -1,0 +1,6 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "installCommand": "npm --prefix kaitora-ui-app ci",
+  "buildCommand": "npm --prefix kaitora-ui-app run build",
+  "outputDirectory": "kaitora-ui-app/dist"
+}
