@@ -1,0 +1,26 @@
+# Local-only raw source art & 3D rigs (~4.86 GB, kept off cloud repo)
+ui ux/
+456/
+123/
+
+# Dependencies & build outputs
+**/node_modules/
+**/dist/
+**/.vite/
+*.tsbuildinfo
+
+# Python & extraction caches
+**/__pycache__/
+*.pyc
+*.pyo
+
+# Secrets & local env
+.env
+.env.*
+!.env.example
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
