@@ -1,0 +1,9 @@
+{
+  "install": "npm --prefix kaitora-ui-app ci --no-audit --no-fund",
+  "terminals": [
+    {
+      "name": "dev",
+      "command": "npm --prefix kaitora-ui-app run dev"
+    }
+  ]
+}
