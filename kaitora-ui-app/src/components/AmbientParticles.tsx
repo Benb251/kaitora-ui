@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+import './ambientEmbers.css';
 
 interface AmbientParticlesProps {
   mode?: 'gold' | 'sakura' | 'embers';
@@ -6,6 +7,31 @@ interface AmbientParticlesProps {
 }
 
 export const AmbientParticles: React.FC<AmbientParticlesProps> = ({ mode = 'gold', count = 34 }) => {
+  if (mode === 'embers') return <AmbientEmbers count={count} />;
+  return <CanvasParticles mode={mode} count={count} />;
+};
+
+// Distribute embers across the whole stage from the first frame, including after a menu rerender.
+const AmbientEmbers = React.memo(function AmbientEmbers({ count }: { count: number }) {
+  return (
+    <div className="ambient-embers" aria-hidden="true">
+      {Array.from({ length: count }, (_, i) => {
+        const duration = 20 + (i * 17) % 34;
+        const style = {
+          left: `${((i + 1) * 61.8034) % 100}%`,
+          width: 7 + (i * 7) % 14,
+          animationDuration: `${duration}s`,
+          animationDelay: `${-((i * 0.41421 + 0.37) % 1) * duration}s`,
+          '--drift': `${(i * 37) % 121 - 60}px`,
+          '--intensity': 0.34 + ((i * 13) % 38) / 100,
+        } as React.CSSProperties;
+        return <i key={i} style={style} />;
+      })}
+    </div>
+  );
+});
+
+const CanvasParticles = ({ mode, count }: { mode: 'gold' | 'sakura'; count: number }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
@@ -52,15 +78,6 @@ export const AmbientParticles: React.FC<AmbientParticlesProps> = ({ mode = 'gold
           ctx.fillStyle = `rgba(255, 192, 214, ${a.toFixed(3)})`;
           ctx.beginPath();
           ctx.ellipse(0, 0, p.r, p.r * 0.55, 0, 0, Math.PI * 2);
-          ctx.fill();
-        } else if (mode === 'embers') {
-          const g = ctx.createRadialGradient(0, 0, 0, 0, 0, p.r * 2.6);
-          g.addColorStop(0, `rgba(255, 224, 150, ${a.toFixed(3)})`);
-          g.addColorStop(0.5, `rgba(235, 112, 54, ${(a * 0.6).toFixed(3)})`);
-          g.addColorStop(1, 'rgba(235, 112, 54, 0)');
-          ctx.fillStyle = g;
-          ctx.beginPath();
-          ctx.arc(0, 0, p.r * 2.6, 0, Math.PI * 2);
           ctx.fill();
         } else {
           const g = ctx.createRadialGradient(0, 0, 0, 0, 0, p.r * 2.4);

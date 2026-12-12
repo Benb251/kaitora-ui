@@ -1,0 +1,28 @@
+.ambient-embers {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 15;
+}
+
+.ambient-embers > i {
+  position: absolute;
+  top: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffe096 4%, rgba(235, 112, 54, .6) 43%, transparent 72%);
+  animation: ambient-ember-rise linear infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes ambient-ember-rise {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  8%, 86% { opacity: var(--intensity); }
+  48% { transform: translate3d(var(--drift), -530px, 0); opacity: .28; }
+  100% { transform: translate3d(0, -1120px, 0); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-embers > i { animation: none; }
+}
