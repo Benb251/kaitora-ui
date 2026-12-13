@@ -3,7 +3,7 @@ import { useGame } from '../state/gameStore';
 import { ItemCategory, InventoryItem } from '../data/gameData';
 import { ScreenHeader } from '../components/ScreenHeader';
 import { GameButton } from '../components/GameButton';
-import { ItemTooltip } from '../components/ItemTooltip';
+import { ItemTooltip, itemTooltipPosition } from '../components/ItemTooltip';
 import { AmbientParticles } from '../components/AmbientParticles';
 import { sfx } from '../audio/sfx';
 
@@ -444,11 +444,8 @@ export const EnhancementScreen: React.FC = () => {
                   if (item) {
                     sfx.hover();
                     setHoveredItem(item);
-                    setTipPos({ x: e.clientX, y: e.clientY });
+                    setTipPos(itemTooltipPosition(e.currentTarget));
                   }
-                }}
-                onMouseMove={(e) => {
-                  if (item) setTipPos({ x: e.clientX, y: e.clientY });
                 }}
                 onMouseLeave={() => {
                   setHoveredItem(null);

@@ -1,0 +1,134 @@
+/* Keep oversized portraits inside the viewport without making the game stage scroll. */
+.character-screen {
+  overflow: clip;
+}
+
+.character-portrait {
+  --enter-x: -28px;
+  --enter-y: 12px;
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  width: 927px;
+  aspect-ratio: 3 / 4;
+  transform: translateX(-48%);
+  animation: portrait-enter 620ms cubic-bezier(.18,.76,.26,1) both;
+  filter:
+    drop-shadow(-2px -2px 1px rgba(255, 235, 167, .92))
+    drop-shadow(2px -1px 2px rgba(255, 249, 220, .74))
+    drop-shadow(0 -3px 5px rgba(153, 96, 39, .26))
+    drop-shadow(0 18px 28px rgba(45, 28, 16, .32));
+}
+
+.character-portrait[data-hero="ayame"] {
+  --enter-x: 0px;
+  --enter-y: -50px;
+  top: -48px;
+  width: 852px;
+  transform: translateX(-50%);
+}
+
+.character-portrait[data-hero="yukina"] {
+  --enter-x: 28px;
+  top: -4px;
+  width: 868px;
+}
+
+.character-portrait[data-hero="jorogumo"] {
+  --enter-x: 0px;
+  --enter-y: 34px;
+  /* Leave clearance between the staff tip and the help button. */
+  top: -145px;
+  width: 900px;
+  transform: translateX(-43.5%);
+}
+
+.character-portrait :is(img, canvas) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.character-portrait[data-live="true"] img,
+.character-portrait[data-live="false"] canvas { visibility: hidden; }
+
+@keyframes portrait-enter {
+  from { opacity: 0; translate: var(--enter-x) var(--enter-y); scale: .965; }
+  52% { opacity: 1; }
+  to { opacity: 1; translate: 0; scale: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .character-portrait { animation: none; }
+}
+
+.character-equipment::after {
+  content: '';
+  position: absolute;
+  inset: 12%;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  background: conic-gradient(transparent 65%, #ffd262 83%, #fffde2 93%, transparent);
+  mask-image: radial-gradient(closest-side, transparent 89%, #000 94%, #000 97%, transparent);
+  filter: drop-shadow(0 0 2px #f6ae38);
+}
+
+.character-equipment:is(:hover, :focus-visible)::after {
+  animation: equipment-sheen 580ms ease-out;
+}
+
+.character-equipment:focus-visible {
+  outline: 2px solid #834a22;
+  outline-offset: -10px;
+  border-radius: 50%;
+}
+
+@keyframes equipment-sheen {
+  from { opacity: 0; transform: rotate(-70deg); }
+  18%, 72% { opacity: 1; }
+  to { opacity: 0; transform: rotate(290deg); }
+}
+
+.character-stat-row {
+  display: grid;
+  grid-template-columns: 1fr 68px 114px 72px;
+  align-items: center;
+  font-size: 23px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.character-stat-head {
+  height: 32px;
+  font-size: 19px;
+  color: #694829;
+  text-align: right;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .character-screen .anim-breath,
+  .character-screen .anim-spin-slow,
+  .character-equipment:is(:hover, :focus-visible)::after {
+    animation: none;
+  }
+
+  .character-equipment:is(:hover, :focus-visible)::after {
+    opacity: 1;
+    background: #ffedb3;
+  }
+}
+
+/* The transparent corners of the active portrait overlap neighboring buttons. */
+.character-avatar {
+  pointer-events: none;
+}
+
+.character-avatar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  pointer-events: auto;
+}

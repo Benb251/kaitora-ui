@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { FactionId, InventoryItem, REALMS } from '../../data/gameData';
 import { useGame } from '../../state/gameStore';
 import { GameButton } from '../GameButton';
-import { ItemTooltip } from '../ItemTooltip';
+import { ItemTooltip, itemTooltipPosition } from '../ItemTooltip';
 import { AmbientParticles } from '../AmbientParticles';
 import { sfx } from '../../audio/sfx';
 
@@ -313,9 +313,8 @@ export const BattleResultOverlay: React.FC<BattleResultOverlayProps> = ({
                     onMouseEnter={(e) => {
                       sfx.hover();
                       setHoveredItem(item);
-                      setTipPos({ x: e.clientX, y: e.clientY });
+                      setTipPos(itemTooltipPosition(e.currentTarget));
                     }}
-                    onMouseMove={(e) => setTipPos({ x: e.clientX, y: e.clientY })}
                     onMouseLeave={() => {
                       setHoveredItem(null);
                       setTipPos(null);

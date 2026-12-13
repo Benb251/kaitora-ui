@@ -13,6 +13,8 @@ import { CombatScreen } from './screens/CombatScreen';
 import { GameButton } from './components/GameButton';
 import { sfx } from './audio/sfx';
 
+const showQaDock = new URLSearchParams(window.location.search).get('qa') === '1';
+
 const QA_SCREENS: { id: ScreenId; label: string }[] = [
   { id: 'title', label: 'Title' },
   { id: 'loading', label: 'Loading' },
@@ -81,33 +83,35 @@ const StageContent: React.FC = () => {
         {screen === 'settings' && <SettingsScreen />}
 
         {/* Subtle QA Quick Switcher & Safe-Area Toggle */}
-        <div className="qa-dock" title="Thanh chuyển nhanh màn hình cho QA & Duyệt UI">
-          {QA_SCREENS.map((item) => (
+        {showQaDock && (
+          <div className="qa-dock" title="Thanh chuyển nhanh màn hình cho QA & Duyệt UI">
+            {QA_SCREENS.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                className={screen === item.id ? 'active' : ''}
+                onClick={() => {
+                  sfx.tab();
+                  navigate(item.id, false);
+                }}
+              >
+                {item.label}
+              </button>
+            ))}
+            <span className="qa-sep" />
             <button
-              key={item.id}
               type="button"
-              className={screen === item.id ? 'active' : ''}
-              onClick={() => {
-                sfx.tab();
-                navigate(item.id, false);
-              }}
+              className={showSafeArea ? 'active' : ''}
+              onClick={() => setShowSafeArea((v) => !v)}
+              title="Bật/tắt khung Safe-Area 16:9 (F1)"
             >
-              {item.label}
+              Safe-Area
             </button>
-          ))}
-          <span className="qa-sep" />
-          <button
-            type="button"
-            className={showSafeArea ? 'active' : ''}
-            onClick={() => setShowSafeArea((v) => !v)}
-            title="Bật/tắt khung Safe-Area 16:9 (F1)"
-          >
-            Safe-Area
-          </button>
-          <button type="button" onClick={toggleMute} title="Bật/tắt âm thanh SFX">
-            {muted ? 'SFX: OFF' : 'SFX: ON'}
-          </button>
-        </div>
+            <button type="button" onClick={toggleMute} title="Bật/tắt âm thanh SFX">
+              {muted ? 'SFX: OFF' : 'SFX: ON'}
+            </button>
+          </div>
+        )}
 
         {/* Live Toast Stack */}
         {toasts.length > 0 && (

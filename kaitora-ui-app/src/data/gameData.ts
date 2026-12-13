@@ -142,7 +142,7 @@ export const INITIAL_HEROES: HeroData[] = [
   {
     id: 'ayame',
     name: 'Ayame',
-    subtitle: 'Kitsune no Kage',
+    subtitle: 'Bán nhân người chim',
     titleRole: 'Nữ Quan Tách Ký Ức',
     level: 34,
     exp: 5200,

@@ -9,6 +9,7 @@ import {
   ScreenId,
   SkillNode,
 } from '../data/gameData';
+import { livePortraitPreview } from '../components/portrait/preview';
 import { sfx } from '../audio/sfx';
 
 export interface CreatorConfig {
@@ -155,7 +156,7 @@ interface GameContextValue {
 const GameContext = createContext<GameContextValue | null>(null);
 
 export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [screen, setScreen] = useState<ScreenId>('title');
+  const [screen, setScreen] = useState<ScreenId>(livePortraitPreview ? 'character' : 'title');
   const [prevScreen, setPrevScreen] = useState<ScreenId>('title');
   const [loadingTarget, setLoadingTarget] = useState<ScreenId>('character');
 

@@ -3,9 +3,11 @@ import { useGame } from '../state/gameStore';
 import { InventoryItem } from '../data/gameData';
 import { ScreenHeader } from '../components/ScreenHeader';
 import { GameButton } from '../components/GameButton';
-import { ItemTooltip } from '../components/ItemTooltip';
+import { ItemTooltip, itemTooltipPosition } from '../components/ItemTooltip';
 import { AmbientParticles } from '../components/AmbientParticles';
 import { sfx } from '../audio/sfx';
+import { HeroPortrait } from '../components/portrait/HeroPortrait';
+import './character.css';
 
 const EQUIP_SLOTS_POS = [
   { x: 966, y: 184, label: 'Quan Miện' },
@@ -35,6 +37,7 @@ export const CharacterScreen: React.FC = () => {
     pushToast,
   } = useGame();
 
+  const portraitLeft = selectedHero.id === 'ayame' ? 212 : 196;
   const [hoveredItem, setHoveredItem] = useState<InventoryItem | null>(null);
   const [tipPos, setTipPos] = useState<{ x: number; y: number } | null>(null);
   const [levelFlash, setLevelFlash] = useState(false);
@@ -56,7 +59,7 @@ export const CharacterScreen: React.FC = () => {
   ];
 
   return (
-    <div className="screen-root">
+    <div className="screen-root character-screen">
       <img className="screen-bg" src="/assets/characters_maps/bg_washi_character.png" alt="Character Washi" />
       <AmbientParticles mode="gold" count={24} />
 
@@ -74,6 +77,7 @@ export const CharacterScreen: React.FC = () => {
         return (
           <button
             key={hero.id}
+            className="character-avatar"
             type="button"
             title={`${hero.name} (Lv.${hero.level}) — ${hero.titleRole}`}
             onClick={() => {
@@ -138,12 +142,12 @@ export const CharacterScreen: React.FC = () => {
         className="anim-spin-slow"
         style={{
           position: 'absolute',
-          left: 360,
+          left: portraitLeft + 236,
           top: 256,
           width: 416,
           height: 416,
           zIndex: 12,
-          opacity: 0.88,
+          opacity: 0.59,
           pointerEvents: 'none',
         }}
       />
@@ -153,7 +157,7 @@ export const CharacterScreen: React.FC = () => {
         <div
           style={{
             position: 'absolute',
-            left: 340,
+            left: portraitLeft + 198,
             top: 180,
             width: 560,
             height: 760,
@@ -169,12 +173,11 @@ export const CharacterScreen: React.FC = () => {
       {/* Center Hero Full Render */}
       <div
         key={selectedHero.id}
-        className="anim-breath"
         style={{
           position: 'absolute',
-          left: 196,
+          left: portraitLeft,
           bottom: -24,
-          width: 780,
+          width: 886,
           height: 980,
           zIndex: 18,
           pointerEvents: 'none',
@@ -183,17 +186,7 @@ export const CharacterScreen: React.FC = () => {
           justifyContent: 'center',
         }}
       >
-        <img
-          src={selectedHero.portrait}
-          alt={selectedHero.name}
-          style={{
-            maxWidth: '100%',
-            maxHeight: '100%',
-            objectFit: 'contain',
-            transform: `translateY(${selectedHero.portraitOffsetY || 0}px) scale(${selectedHero.portraitScale || 1})`,
-            filter: 'drop-shadow(0 18px 28px rgba(45, 28, 16, 0.35))',
-          }}
-        />
+        <HeroPortrait id={selectedHero.id} name={selectedHero.name} />
       </div>
 
       {/* Curved 5 Equipment Slots Column */}
@@ -203,16 +196,15 @@ export const CharacterScreen: React.FC = () => {
         return (
           <button
             key={pos.label}
+            className="character-equipment"
+            aria-label={item ? `${pos.label} · ${item.name} +${item.level}` : `${pos.label} · Trống`}
             type="button"
             onMouseEnter={(e) => {
               sfx.hover();
               if (item) {
                 setHoveredItem(item);
-                setTipPos({ x: e.clientX, y: e.clientY });
+                setTipPos(itemTooltipPosition(e.currentTarget));
               }
-            }}
-            onMouseMove={(e) => {
-              if (item) setTipPos({ x: e.clientX, y: e.clientY });
             }}
             onMouseLeave={() => {
               setHoveredItem(null);
@@ -338,27 +330,23 @@ export const CharacterScreen: React.FC = () => {
             background: 'linear-gradient(90deg, #C76F8D 0%, #7388B5 38%, #3B2417 58%, #3B2417 100%)',
           }}
         />
-        <div style={{ fontSize: 23, fontWeight: 600, color: '#5A3F2B', marginBottom: 38 }}>
+        <div style={{ fontSize: 23, fontWeight: 600, color: '#5A3F2B', marginBottom: 6 }}>
           {selectedHero.subtitle} <span style={{ fontSize: 16, color: '#8A6D53', marginLeft: 8 }}>· {selectedHero.titleRole}</span>
         </div>
 
-        {/* 4 Core Stats */}
+        <div className="character-stat-row character-stat-head">
+          <span />
+          <span>Gốc</span>
+          <span>Cộng thêm</span>
+          <span>Tổng</span>
+        </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 14, marginBottom: 42 }}>
           {statRows.map((row) => (
-            <div
-              key={row.label}
-              style={{
-                display: 'grid',
-                gridTemplateColumns: '1fr 68px 74px 72px',
-                alignItems: 'center',
-                fontSize: 23,
-                fontWeight: 600,
-              }}
-            >
+            <div className="character-stat-row" key={row.label}>
               <span style={{ letterSpacing: 1, color: '#4A3121' }}>{row.label}</span>
-              <span style={{ textAlign: 'right', color: '#8A6E4E', fontFamily: 'var(--k-font-num)' }}>{row.base}</span>
+              <span style={{ textAlign: 'right', color: '#725638', fontFamily: 'var(--k-font-num)' }}>{row.base}</span>
               <span style={{ textAlign: 'right', color: '#347B50', fontFamily: 'var(--k-font-num)' }}>+{row.bonus}</span>
-              <span style={{ textAlign: 'right', color: '#8A6338', fontWeight: 700, fontFamily: 'var(--k-font-num)' }}>
+              <span style={{ textAlign: 'right', color: '#6D481F', fontWeight: 700, fontFamily: 'var(--k-font-num)' }}>
                 {row.total}
               </span>
             </div>
@@ -412,7 +400,7 @@ export const CharacterScreen: React.FC = () => {
           <GameButton variant="cta_primary" width={462} height={112} fontSize={36} onClick={handleUpgrade}>
             NÂNG CẤP
           </GameButton>
-          <div style={{ fontSize: 15, color: '#6E523C', fontWeight: 600 }}>
+          <div style={{ fontSize: 19, color: '#5E422C', fontWeight: 600 }}>
             Chi phí: 4.500 Vàng · Nhận ngay +1 Điểm Kỹ Năng
           </div>
         </div>
