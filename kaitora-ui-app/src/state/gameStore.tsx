@@ -12,6 +12,15 @@ import {
 import { livePortraitPreview } from '../components/portrait/preview';
 import { sfx } from '../audio/sfx';
 
+const preview = new URLSearchParams(window.location.search);
+type CombatView = 'cinematic' | 'victory' | 'defeat';
+const initialResult = preview.get('result');
+const initialCombatView: CombatView = preview.get('screen') === 'combat' && (initialResult === 'victory' || initialResult === 'defeat')
+  ? initialResult : 'cinematic';
+const previewRealm = preview.get('realm');
+const initialRealm: FactionId = previewRealm === 'dragon' || previewRealm === 'deer' || previewRealm === 'spider'
+  ? previewRealm : preview.get('screen') === 'combat' ? 'spider' : 'dragon';
+
 export interface CreatorConfig {
   category: 'preset' | 'hair' | 'face' | 'body' | 'voice';
   subCategory: 'brow' | 'eye' | 'nose' | 'lips';
@@ -134,6 +143,9 @@ interface GameContextValue {
   // Realm & Map
   selectedRealm: FactionId;
   setSelectedRealm: (f: FactionId) => void;
+  combatView: CombatView;
+  rollCombatResult: () => void;
+  returnToCombat: () => void;
 
   // Settings
   settings: SettingsConfig;
@@ -156,7 +168,11 @@ interface GameContextValue {
 const GameContext = createContext<GameContextValue | null>(null);
 
 export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [screen, setScreen] = useState<ScreenId>(livePortraitPreview ? 'character' : 'title');
+  const [screen, setScreen] = useState<ScreenId>(() => {
+    const target = preview.get('screen');
+    if (target === 'mapselect' || target === 'combat') return target;
+    return livePortraitPreview ? 'character' : 'title';
+  });
   const [prevScreen, setPrevScreen] = useState<ScreenId>('title');
   const [loadingTarget, setLoadingTarget] = useState<ScreenId>('character');
 
@@ -174,7 +190,12 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [skillPoints, setSkillPoints] = useState<number>(3);
 
   const [creator, setCreator] = useState<CreatorConfig>(DEFAULT_CREATOR);
-  const [selectedRealm, setSelectedRealm] = useState<FactionId>('dragon');
+  const [selectedRealm, setSelectedRealm] = useState<FactionId>(initialRealm);
+  const [combatView, setCombatView] = useState<CombatView>(initialCombatView);
+  const rollCombatResult = useCallback(() => {
+    setCombatView(Math.random() < 0.5 ? 'victory' : 'defeat');
+  }, []);
+  const returnToCombat = useCallback(() => setCombatView('cinematic'), []);
   const [settings, setSettings] = useState<SettingsConfig>(DEFAULT_SETTINGS);
 
   const [showSafeArea, setShowSafeArea] = useState(false);
@@ -194,6 +215,8 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const navigate = useCallback(
     (target: ScreenId, withLoading = false) => {
       if (target === screen) return;
+      // URL previews apply only on entry; normal navigation returns to the static battle scene.
+      if (target === 'combat' || screen === 'combat') setCombatView('cinematic');
       setPrevScreen(screen);
       if (withLoading) {
         setLoadingTarget(target);
@@ -210,6 +233,7 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
     if (screen === 'skilltree' || screen === 'enhance') {
       setScreen('character');
     } else if (screen === 'combat') {
+      setCombatView('cinematic');
       setScreen('mapselect');
     } else if (screen === 'mapselect' || screen === 'settings' || screen === 'creator') {
       setScreen(prevScreen === 'loading' || prevScreen === screen ? 'title' : prevScreen);
@@ -420,6 +444,9 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
         resetCreator,
         selectedRealm,
         setSelectedRealm,
+        combatView,
+        rollCombatResult,
+        returnToCombat,
         settings,
         applySettings,
         showSafeArea,

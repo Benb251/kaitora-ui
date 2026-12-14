@@ -5,7 +5,7 @@ import { GameButton } from '../GameButton';
 interface PauseModalProps {
   realmName: string;
   onResume: () => void;
-  onRestart: () => void;
+  onRestart?: () => void;
 }
 
 export const PauseModal: React.FC<PauseModalProps> = ({ realmName, onResume, onRestart }) => {
@@ -40,9 +40,9 @@ export const PauseModal: React.FC<PauseModalProps> = ({ realmName, onResume, onR
           <GameButton variant="menu_active" width={340} height={64} fontSize={22} onClick={onResume}>
             TIẾP TỤC CHIẾN ĐẤU
           </GameButton>
-          <GameButton variant="menu_teal" width={340} height={58} fontSize={20} onClick={onRestart}>
+          {onRestart && <GameButton variant="menu_teal" width={340} height={58} fontSize={20} onClick={onRestart}>
             CHƠI LẠI TRẬN NÀY
-          </GameButton>
+          </GameButton>}
           <GameButton variant="menu_teal" width={340} height={58} fontSize={20} onClick={() => navigate('character')}>
             NHÂN VẬT & TRANG BỊ
           </GameButton>

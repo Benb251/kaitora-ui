@@ -1,0 +1,245 @@
+/* Combat overlay uses the shared 1920 × 1080 stage coordinate system. */
+.combat-header {
+  --brass: linear-gradient(#fff1af, #bc8643 43%, #81512d 60%, #f6d78b);
+  --wash: linear-gradient(90deg, transparent, #241414cf 20%, #26151bed 50%, #241414cf 80%, transparent);
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 35;
+  color: #fff3d1;
+  font: 600 18px var(--k-font-body);
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 2px #160b07, 0 1px 5px #211015;
+  pointer-events: none;
+}
+.combat-header > * { position: absolute; pointer-events: auto; }
+.combat-header button { cursor: pointer; color: inherit; font: inherit; text-shadow: inherit; padding: 0; }
+.combat-header button:hover { filter: brightness(1.25); }
+.combat-header button:active { scale: .96; }
+
+/* Paired lacquered rails with a shared dark recess and polished lip. */
+.combat-gauge {
+  position: absolute;
+  clip-path: var(--cut);
+  background: var(--brass);
+  text-align: right;
+  text-shadow: 0 1px 2px #22090a, 0 0 4px #22090a;
+}
+.gauge-track, .combat-gauge::before {
+  position: absolute;
+  inset: 3px;
+  clip-path: var(--cut);
+  background: #301d20;
+}
+.combat-gauge::before { content: ''; inset: 2px; background: #190f12; }
+.gauge-fill {
+  height: 100%;
+  transform-origin: left;
+  transition: transform .22s ease-out;
+  background: linear-gradient(#fff1c445, transparent 45%, #28091329 55%, transparent),
+    linear-gradient(90deg, #a31629, #de3928 66%, #ff7744);
+  box-shadow: inset 0 2px #fff6ca4d, inset -3px 0 #ffedb4, inset -10px 0 9px -6px #fff8c5;
+}
+.combat-gauge span { position: relative; right: 45px; font-size: 16px; }
+.combat-player { left: 44px; top: 35px; width: 466px; height: 127px; }
+.combat-name {
+  position: absolute;
+  top: 0;
+  left: 37px;
+  height: 39px;
+  width: 334px;
+  padding-left: 67px;
+  font-size: 24px;
+  background: linear-gradient(90deg, #251316ba, #26151bed 36%, #2a151bbb 68%, transparent 95%);
+  clip-path: polygon(0 100%, 14% 0, 83% 0, 100% 100%);
+}
+.combat-name small { color: #fbd989; margin-left: 17px; font-size: 17px; }
+.gauge-hp, .gauge-mp { left: 61px; filter: drop-shadow(0 2px 1px #11080b); }
+.combat-player .gauge-track { left: 46px; }
+.combat-player .gauge-track::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 3px; background: #ffda81; }
+.gauge-hp {
+  --cut: polygon(0 0, calc(100% - 28px) 0, 100% 100%, 0 100%);
+  top: 36px;
+  width: 405px;
+  height: 28px;
+  line-height: 26px;
+}
+.gauge-mp {
+  --cut: polygon(0 0, 100% 0, calc(100% - 21px) 100%, 0 100%);
+  top: 63px;
+  width: 352px;
+  height: 22px;
+  line-height: 19px;
+}
+.gauge-mp .gauge-fill { background: linear-gradient(#40baaf, #167f85 62%, #2bb0a2); }
+.gauge-mp span { font-size: 15px; }
+.combat-avatar {
+  position: absolute;
+  z-index: 1;
+  width: 80px;
+  height: 80px;
+  top: 18px;
+  left: 17px;
+  transform: rotate(45deg);
+  background: var(--brass);
+  box-shadow: 0 0 0 2px #522f21, 0 0 0 3px #ffdfa0, 4px 4px 12px #28111777;
+}
+.combat-avatar img {
+  position: absolute;
+  inset: -30px;
+  width: 140px;
+  height: 140px;
+  object-fit: contain;
+  transform: rotate(-45deg);
+  clip-path: polygon(50% 12%, 88% 50%, 50% 88%, 12% 50%);
+  background: #291c21;
+}
+.combat-buffs {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: absolute;
+  top: 98px;
+  left: 112px;
+}
+.combat-effect, .combat-buffs strong {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 76px;
+  height: 30px;
+  gap: 7px;
+  font-size: 17px;
+  background: linear-gradient(90deg, #2c1919, #27151adb 70%, transparent);
+}
+.combat-effect i {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: radial-gradient(#684128, #160e12);
+  width: 34px;
+  height: 34px;
+  border: 2px solid;
+  box-shadow: 0 0 0 1px #331b13, 0 2px 4px #1e090655;
+}
+.combat-effect img { width: 24px; height: 24px; object-fit: contain; }
+.combat-buffs strong { width: 105px; justify-content: center; background: var(--wash); color: #ffdb85; }
+.combat-quest-toggle {
+  position: absolute;
+  left: 0;
+  top: 141px;
+  width: 180px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: var(--wash);
+  border: 0;
+}
+.combat-quest-toggle img { width: 30px; }
+.combat-quest-toggle i { width: 9px; height: 9px; border: solid #f8d17b; border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .2s; }
+.combat-quest-toggle[aria-expanded=true] i { transform: rotate(225deg); }
+
+/* The boss rail leaves the central gate and attack telegraphs clear. */
+.combat-boss {
+  top: 34px;
+  width: 692px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+}
+.boss-name {
+  margin: 0 auto -3px;
+  width: 575px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: var(--wash);
+  font-size: 26px;
+  letter-spacing: .5px;
+  text-shadow: 0 2px 4px #150409, 0 0 10px #441012;
+}
+.boss-name::before, .boss-name::after {
+  content: '';
+  width: 65px;
+  height: 12px;
+  background: var(--brass);
+  clip-path: polygon(0 50%, 72% 42%, 79% 21%, 84% 50%, 90% 0, 100% 50%, 90% 100%, 84% 50%, 79% 79%, 72% 58%);
+}
+.boss-name::after { transform: scaleX(-1); }
+.boss-finials {
+  position: absolute;
+  width: 728px;
+  height: 44px;
+  top: -5px;
+  left: -18px;
+  overflow: visible;
+  z-index: 1;
+}
+.boss-rail { position: relative; height: 34px; filter: drop-shadow(0 2px 3px #281312ab); }
+.gauge-life, .gauge-break {
+  --cut: polygon(0 0, 100% 0, calc(100% - 22px) 100%, 22px 100%);
+  width: 100%;
+  height: 23px;
+}
+.gauge-life .gauge-fill { background: linear-gradient(#ffbc775c, transparent 44%, #420f161c 56%, #48051359), linear-gradient(90deg, #a6122e, #ef4931 50%, #d0242d); }
+.gauge-track i { position: absolute; top: 0; width: 10px; margin-left: -5px; height: 100%; background: #ffe3a3; clip-path: polygon(0 0, 100% 0, 60% 30%, 60% 75%, 100% 100%, 0 100%, 40% 75%, 40% 30%); }
+.gauge-break {
+  --cut: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 10px 100%);
+  top: 22px;
+  left: 10%;
+  width: 80%;
+  height: 10px;
+}
+.gauge-break .gauge-fill { background: linear-gradient(90deg, #dc9133, #fff1ae); }
+.boss-crest { position: absolute; width: 90px; height: 46px; object-fit: contain; top: 72px; left: calc(50% - 45px); filter: drop-shadow(0 2px 2px #27111a); }
+
+.combat-navigation { right: 50px; top: 43px; }
+.combat-map { width: 175px; height: 175px; filter: drop-shadow(0 3px 6px #27101280); }
+.combat-map span {
+  position: absolute;
+  top: 173px;
+  left: 50%;
+  width: 256px;
+  transform: translateX(-50%);
+  font-size: 16px;
+  text-align: center;
+  line-height: 32px;
+  letter-spacing: .8px;
+  background: var(--wash);
+}
+.combat-pause {
+  width: 51px;
+  height: 51px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 2px solid #efcc85;
+  box-shadow: 0 0 0 2px #392016, 0 3px 10px #331c188c, inset 0 0 0 3px #34201f, inset 0 0 0 4px #976e48;
+  background: radial-gradient(ellipse at 42% 24%, #72432a, #301c1c 90%);
+}
+.combat-map + .combat-pause { position: absolute; left: -16px; top: 5px; }
+.combat-tip {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 7px);
+  transform: translateX(-50%);
+  background: #271818ef;
+  border-block: 1px solid #dfb769;
+  padding: 5px 16px;
+  white-space: nowrap;
+  font-size: 17px;
+  opacity: 0;
+  transition: opacity .16s;
+  pointer-events: none;
+}
+.combat-effect .combat-tip { left: 115px; z-index: 3; }
+.combat-boss .combat-tip { top: calc(100% + 38px); }
+.combat-effect:is(:hover,:focus) .combat-tip,
+.combat-boss:is(:hover,:focus) .combat-tip,
+.combat-qa .combat-boss .combat-tip { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .combat-header * { transition: none; }
+}
