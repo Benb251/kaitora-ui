@@ -1,0 +1,30 @@
+.arrival-loading { color: #f2e7cb; cursor: pointer; background: #061d22; }
+.loading-landscape { animation: loading-scene 12s ease-out both; }
+.loading-ink { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(3,20,24,.28), transparent 23%, transparent 41%, rgba(5,27,31,.64) 61%, rgba(5,26,30,.94) 77%, #061d22 100%), linear-gradient(90deg, rgba(3,20,24,.22), transparent 30%, transparent 70%, rgba(3,20,24,.22)); }
+.loading-logo { position: absolute; top: 63px; left: 77px; width: 280px; filter: drop-shadow(0 5px 12px #041a20); z-index: 3; }
+.loading-content { position: absolute; z-index: 10; left: 250px; right: 250px; bottom: 74px; text-align: center; }
+.loading-eyebrow { display: flex; align-items: center; justify-content: center; gap: 24px; color: #cfb880; letter-spacing: 5px; font: 600 18px var(--k-font-body); margin: 0 0 9px; }
+.loading-eyebrow span { width: 94px; height: 5px; border-top: 1px solid #a88a50; border-bottom: 1px solid #a88a5066; position: relative; }
+.loading-eyebrow span::after { content: ''; position: absolute; top: -3px; width: 6px; height: 6px; border: 1px solid #cfb880; transform: rotate(45deg); background: #09262c; }
+.loading-eyebrow span:first-child::after { right: 0; }
+.loading-eyebrow span:last-child::after { left: 0; }
+.loading-content h1 { margin: 0; font: 600 46px/1.2 var(--k-font-display); letter-spacing: 2px; color: #f6e7c4; text-shadow: 0 3px 14px #031a20; }
+.loading-caption { font: 400 21px/1.5 var(--k-font-body); color: #c0cbc4; margin: 10px 0 24px; }
+.loading-meter { height: 65px; position: relative; margin: 0 auto 17px; width: 100%; }
+.loading-meter-frame { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.loading-meter-track { position: absolute; z-index: 1; left: 4.5%; right: 4.5%; top: 28%; height: 42%; overflow: hidden; box-shadow: inset 0 0 10px #000; }
+.loading-meter-fill { height: 100%; position: relative; background: #2d8c9b url('/assets/hud/loading_bar_fill_energy.png') left center / 1300px 100% no-repeat; box-shadow: inset 0 1px 3px #e2fae7; }
+.loading-meter-fill::after { content: ''; position: absolute; right: 0; top: 0; bottom: 0; width: 3px; background: #eafad6; box-shadow: 0 0 14px 5px #b8f0d9; }
+.loading-meter-value { position: absolute; inset: 0; z-index: 2; display: flex; justify-content: center; align-items: center; font: 600 24px var(--k-font-num); color: #fff2d3; text-shadow: 0 2px 4px #001217, 0 0 10px #001217; }
+.loading-meter-value small { font-size: 15px; margin-left: 3px; }
+.loading-tip { max-width: 1210px; min-height: 34px; text-wrap: balance; margin: 0 auto; font: 400 21px/1.55 var(--k-font-body); color: #d7dccb; }
+.loading-skip { display: inline-flex; align-items: center; gap: 9px; margin: 15px auto 0; border: 0; background: none; padding: 6px 18px; color: #bcad87; font: 400 18px var(--k-font-body); cursor: pointer; }
+.loading-skip kbd { font: 500 15px var(--k-font-body); letter-spacing: 1px; padding: 3px 7px; border: 1px solid #ac92525c; border-radius: 2px; }
+.loading-skip > span { font-size: 24px; line-height: 16px; margin-left: 4px; }
+.loading-skip:hover { color: #ffebba; }
+.loading-skip:focus-visible { outline: 1px solid #e4c98d; outline-offset: 4px; }
+.loading-motes { position: absolute; inset: 0; pointer-events: none; }
+.loading-motes i { position: absolute; width: 3px; height: 3px; background: #ffe2a0; border-radius: 50%; box-shadow: 0 0 9px 2px #edc97877; opacity: 0; animation: loading-mote 7s ease-in-out infinite; }
+@keyframes loading-mote { 0%, 100% { transform: translate(0, 18px); opacity: 0; } 30%, 60% { opacity: .65; } 85% { transform: translate(14px, -32px); opacity: 0; } }
+@keyframes loading-scene { from { transform: scale(1.025); } to { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .arrival-loading, .loading-landscape, .loading-motes i { animation: none; } .loading-motes i { opacity: .3; } }

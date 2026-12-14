@@ -170,7 +170,7 @@ const GameContext = createContext<GameContextValue | null>(null);
 export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [screen, setScreen] = useState<ScreenId>(() => {
     const target = preview.get('screen');
-    if (target === 'mapselect' || target === 'combat') return target;
+    if (target === 'loading' || target === 'mapselect' || target === 'combat') return target;
     return livePortraitPreview ? 'character' : 'title';
   });
   const [prevScreen, setPrevScreen] = useState<ScreenId>('title');

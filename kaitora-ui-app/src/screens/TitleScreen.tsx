@@ -4,6 +4,7 @@ import { useGame } from '../state/gameStore';
 import { GameButton } from '../components/GameButton';
 import { AmbientParticles } from '../components/AmbientParticles';
 import { sfx } from '../audio/sfx';
+import { SunWheel, MenuGlyph } from './TitleOrnaments';
 import { TitleHeroVfx } from './TitleHeroVfx';
 import './titleScreenFx.css';
 
@@ -12,7 +13,7 @@ type SpriteState = 'normal' | 'hover' | 'pressed';
 const MENU_ITEMS: { id: string; label: string; action: 'continue' | 'new' | 'maps' | 'settings' | 'exit' }[] = [
   { id: 'continue', label: 'TIẾP TỤC', action: 'continue' },
   { id: 'new', label: 'GAME MỚI', action: 'new' },
-  { id: 'maps', label: 'TÙY CHỌN', action: 'maps' },
+  { id: 'maps', label: 'BẢN ĐỒ', action: 'maps' },
   { id: 'settings', label: 'CÀI ĐẶT', action: 'settings' },
   { id: 'exit', label: 'THOÁT', action: 'exit' },
 ];
@@ -92,6 +93,12 @@ export const TitleScreen: React.FC = () => {
   });
 
   confirmExitRef.current = confirmExit;
+  useEffect(() => {
+    if (!confirmExit) return;
+    const previous = slotRefs.current[focusedRef.current];
+    stageRef.current?.querySelector<HTMLButtonElement>('[role="dialog"] button')?.focus();
+    return () => previous?.focus({ preventScroll: true });
+  }, [confirmExit]);
 
   const choose = useCallback((idx: number, playSound = true) => {
     if (focusedRef.current !== idx && playSound) sfx.hover();
@@ -298,7 +305,7 @@ export const TitleScreen: React.FC = () => {
   return (
     <div
       ref={stageRef}
-      className="screen-root"
+      className="screen-root kts-title"
       data-title-preview={staticPreview ? 'original' : 'flow'}
       onPointerMove={handlePointerMove}
       onPointerLeave={() => {
@@ -319,6 +326,7 @@ export const TitleScreen: React.FC = () => {
           <div className="kts-god-rays kts-god-rays-near" />
           <div className="kts-god-rays kts-god-rays-far" />
         </div>
+        <SunWheel />
         <div className="kts-hero-parallax">
           <div className="kts-hero-shadow" />
           <div className="kts-hero-breath">
@@ -338,7 +346,7 @@ export const TitleScreen: React.FC = () => {
         )}
       </div>
 
-      {/* Left Column: Logo A (Imperial Forged) */}
+      <div className="kts-ink" aria-hidden="true" />
       <div className="kts-logo" aria-label="KAITORA">
         <div className="kts-logo-intro">
           <div className="kts-logo-idle">
@@ -358,9 +366,9 @@ export const TitleScreen: React.FC = () => {
         </div>
       </div>
 
-      {/* Left Column: Button C (Cinematic 3D) Menu */}
+      <div className="kts-rule" aria-hidden="true"><i /></div>
       <nav
-        className="kts-menu"
+        className="kts-menu" inert={confirmExit}
         aria-label="Menu chính"
         style={vars({ '--selected': focusedIdx })}
       >
@@ -428,7 +436,7 @@ export const TitleScreen: React.FC = () => {
                         draggable={false}
                       />
                       <span className="kts-glint" aria-hidden="true" />
-                      <span className="kts-label">{item.label}</span>
+                      <span className="kts-label"><MenuGlyph action={item.action} />{item.label}</span>
                       {impact?.index === idx && (
                         <span className="kts-impact" key={impact.serial} aria-hidden="true">
                           {Array.from({ length: 10 }, (_, i) => (
@@ -445,43 +453,15 @@ export const TitleScreen: React.FC = () => {
         })}
       </nav>
 
-      {/* Bottom Left Version */}
-      <div
-        style={{
-          position: 'absolute',
-          left: 44,
-          bottom: 30,
-          zIndex: 25,
-          fontSize: 16,
-          lineHeight: 1.38,
-          color: '#EFE5D2',
-          textShadow: '0 2px 6px rgba(0,0,0,0.85)',
-        }}
-      >
-        <div>Ver. 1.6.0</div>
-        <div>DLC Ver. 2.0</div>
-      </div>
-
-      {/* Bottom Right Platform Icons */}
-      <img
-        src="/assets/branding/platform_icons.png"
-        alt="PC / PlayStation / Xbox"
-        style={{
-          position: 'absolute',
-          right: 44,
-          bottom: 30,
-          height: 50,
-          width: 'auto',
-          zIndex: 25,
-          opacity: 0.92,
-          filter: 'drop-shadow(0 2px 8px rgba(0,0,0,0.75))',
-        }}
-      />
+      <footer className="kts-footer">
+        <span>Ver. 1.6.0 <i /> DLC Ver. 2.0</span>
+        <img src="/assets/branding/platform_icons.png" alt="PC / PlayStation / Xbox" />
+      </footer>
 
       {/* Confirm Exit Modal */}
       {confirmExit && (
         <div className="modal-backdrop" onClick={() => setConfirmExit(false)}>
-          <div className="modal-card" onClick={(e) => e.stopPropagation()}>
+          <div role="dialog" aria-modal="true" aria-label="Thoát khỏi KAITORA" className="modal-card" onClick={(e) => e.stopPropagation()}>
             <h3 className="modal-title">THOÁT KHỎI KAITORA?</h3>
             <p className="modal-body">
               Tiến trình nâng cấp nhân vật, trang bị và cài đặt hiện tại vẫn được giữ nguyên trong phiên làm việc.

@@ -587,7 +587,7 @@ export const REALMS: RealmData[] = [
     cardImg: '/assets/characters_maps/map_card_vo_danh_cuu_cung.png',
     victoryCrest: '/assets/branding/crest_dragon_victory.png',
     defeatCrest: '/assets/branding/crest_dragon_defeat.png',
-    arenaBg: '/assets/characters_maps/bg_map_select_shrine.png',
+    arenaBg: '/assets/characters_maps/bg_cuu_cung.webp',
     worldPin: { x: 960, y: 175 },
     lore: 'Tòa bảo tháp năm tầng lơ lửng giữa biển mây anh đào, mang vòng ấn cổ ngữ trấn giữ cổng vào Ảnh Giới.',
     rewards: { gold: 26000, crystal: 6800, shard: 320, exp: 4800 },
@@ -625,8 +625,8 @@ export const EYE_COLOR_SWATCHES = [
 ];
 
 export const LOADING_TIPS = [
-  'Mẹo chiến đấu: Kết hợp Chiêu Ảnh Bộ ngay sau Kiếm Hành Quyết để hủy động tác dư và né đòn phản công của Boss.',
-  'Mẹo cường hóa: Đặt thêm Trứng Rồng Kim Quang vào ô nguyên liệu phụ giúp tăng thêm 20% tỉ lệ cường hóa thành công.',
-  'Truyền thuyết: Ba hòn đảo bay của KAITORA từng nối liền nhau trước đêm Ảnh Giới xé toạc bầu trời.',
-  'Mẹo kỹ năng: Tăng cấp nhân vật trên bảng Nhân Vật sẽ cộng thêm 1 Điểm Kỹ Năng để mở nhánh bị động ở Cây Kỹ Năng.',
+  'Dùng Ảnh Bộ sau Kiếm Hành Quyết để né đòn phản công.',
+  'Cuộn Phong Ấn tăng Tấn công và Tốc đánh khi cường hóa.',
+  'Trước khi Ảnh Giới nứt vỡ, ba đảo bay từng là một.',
+  'Mỗi lần lên cấp, bạn nhận thêm một điểm kỹ năng.',
 ];

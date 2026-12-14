@@ -41,6 +41,12 @@ const StageContent: React.FC = () => {
     toasts,
   } = useGame();
 
+  // Only a direct loading preview should pause, never later trips through this screen.
+  const [previewLoad, setPreviewLoad] = useState(() => screen === 'loading');
+  useEffect(() => {
+    if (screen !== 'loading') setPreviewLoad(false);
+  }, [screen]);
+
   const [scale, setScale] = useState(1);
 
   useEffect(() => {
@@ -73,7 +79,7 @@ const StageContent: React.FC = () => {
       <div className="game-stage" style={{ transform: `translate(-50%, -50%) scale(${scale})` }}>
         {/* Active Screen */}
         {screen === 'title' && <TitleScreen />}
-        {screen === 'loading' && <LoadingScreen />}
+        {screen === 'loading' && <LoadingScreen preview={previewLoad} />}
         {screen === 'creator' && <CharacterCreatorScreen />}
         {screen === 'character' && <CharacterScreen />}
         {screen === 'enhance' && <EnhancementScreen />}
