@@ -1,7 +1,7 @@
 {
   "project": "KAITORA",
   "version": "1.0.0",
-  "totalAssets": 140,
+  "totalAssets": 141,
   "assets": [
     {
       "id": "kaitora_app_icon",
@@ -796,6 +796,18 @@
       "height": 375,
       "source_psd": "ui ux 3.psd [56:Layer 9]",
       "notes": "Large golden diamond weapon enhancement frame (empty)",
+      "nine_slice": null,
+      "states": null
+    },
+    {
+      "id": "enhance_material_rays",
+      "gate": 2,
+      "category": "hud",
+      "rel_path": "assets/hud/enhance_material_rays.png",
+      "width": 448,
+      "height": 448,
+      "source_psd": "ui ux 3.psd [53: left ring]",
+      "notes": "Gold rays centered on a single enhancement material socket",
       "nine_slice": null,
       "states": null
     },
@@ -1634,7 +1646,7 @@
       "width": 1246,
       "height": 1300,
       "source_psd": "ui ux 2.psd [07,08:NV2_PORTRAIT_FRONT_2K]",
-      "notes": "Ayame / Kitsune Maiden front portrait bust for Character Creator & Sheet",
+      "notes": "Ayame / Bird Maiden front portrait bust for Character Creator & Sheet",
       "nine_slice": null,
       "states": null
     },
@@ -1801,7 +1813,7 @@
       "rel_path": "assets/characters_maps/bg_washi_enhance.png",
       "width": 1920,
       "height": 1080,
-      "source_psd": "ui ux 3.psd [0, 1, 2, 53, 54]",
+      "source_psd": "ui ux 3.psd [0, 1, 2, 54]",
       "notes": "Clean golden orbit washi BG for Equipment Enhancement",
       "nine_slice": null,
       "states": null

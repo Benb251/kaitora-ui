@@ -1,0 +1,426 @@
+.forge-altar {
+  position: absolute;
+  left: 138px;
+  top: 48px;
+  width: 1000px;
+  height: 520px;
+  z-index: 15;
+  --aura: #f7bc78;
+  --glaze: #753536;
+}
+
+.forge-altar[data-rarity=rare] {
+  --aura: #89ecff;
+  --glaze: #255a76;
+}
+
+.forge-altar[data-rarity=jade] {
+  --aura: #93ffcf;
+  --glaze: #155950;
+}
+
+.forge-mandala {
+  position: absolute;
+  inset: -23px auto auto 217px;
+  width: 566px;
+  opacity: .33;
+  pointer-events: none;
+}
+
+.forge-engraving {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  fill: none;
+  stroke: #ae7838;
+  opacity: .72;
+  pointer-events: none;
+}
+
+.forge-gem {
+  position: absolute;
+  top: 50px;
+  left: 290px;
+  width: 420px;
+  height: 420px;
+  pointer-events: none;
+  filter: drop-shadow(0 9px 12px #64340b50);
+}
+
+.forge-rim,.forge-gem svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: #dba559;
+  stroke-width: 1.4;
+}
+
+.forge-enamel {
+  position: absolute;
+  inset: 19px;
+  display: grid;
+  place-items: center;
+  clip-path: polygon(50% 0,100% 50%,50% 100%,0 50%);
+  background: radial-gradient(closest-side,var(--glaze),#281822 94%);
+}
+
+.forge-enamel img {
+  width: 77%;
+  opacity: .16;
+}
+
+.forge-float {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.forge-object {
+  width: 198px;
+  height: 198px;
+  object-fit: contain;
+  filter: drop-shadow(0 7px 6px #0e0909aa) drop-shadow(0 0 12px color-mix(in srgb,var(--aura) 64%,transparent));
+}
+
+.forge-object:is([data-item=mikaela_blade],[data-item=spirit_staff],[data-item=spirit_bow]) {
+  height: 318px;
+  rotate: 23deg;
+}
+
+.forge-object[data-item=spirit_bow] {
+  height: 254px;
+}
+
+.forge-object[src*=pipe] {
+  width: 313px;
+  rotate: -24deg;
+}
+
+.forge-altar[data-light=false] .forge-object {
+  filter: drop-shadow(0 7px 6px #0e0909aa);
+}
+
+.forge-altar h2 {
+  position: absolute;
+  margin: 0;
+  top: 468px;
+  left: 241px;
+  width: 518px;
+  height: 86px;
+  display: grid;
+  place-items: center;
+  background: url('/assets/frames_buttons/banner_item_name.png') center / 100% 100% no-repeat;
+  color: #fff4d8;
+  font: 700 25px var(--k-font-body);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-shadow: 0 2px 3px #5c250f;
+}
+
+.forge-material {
+  position: absolute;
+  top: 176px;
+  width: 226px;
+  padding: 0;
+  background: none;
+  border: 0;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  color: #542e18;
+  font: 700 23px var(--k-font-body);
+  cursor: pointer;
+}
+
+.forge-material[data-side=left] {
+  left: 35px;
+}
+.forge-material[data-side=right] {
+  right: 35px;
+}
+
+.forge-material small {
+  font: 600 19px var(--k-font-body);
+  color: #79502b;
+}
+
+.forge-socket {
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  width: 168px;
+  height: 168px;
+  position: relative;
+  background: radial-gradient(circle,#fff9db,#f8dfaa 53%,transparent 54%);
+  transition: transform .2s;
+}
+
+.forge-socket:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('/assets/hud/enhance_material_slot.png') center/100% no-repeat;
+}
+
+/* The rays move with the socket. Fade the lower tips above its label. */
+.forge-socket::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -34%;
+  background: url('/assets/hud/enhance_material_rays.png') center / contain no-repeat;
+  mask-image: linear-gradient(black 72%, transparent 80%);
+  pointer-events: none;
+}
+
+.forge-socket img {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+  position: relative;
+  filter: drop-shadow(0 4px 6px #63320f77);
+}
+
+.forge-altar [aria-pressed=false] img {
+  filter: sepia(.55);
+  opacity: .72;
+}
+
+.forge-socket i {
+  position: absolute;
+  bottom: 11px;
+  right: 9px;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  background: #633821;
+  border-radius: 50%;
+  border: 2px solid #f6d893;
+  box-shadow: 0 3px 6px #4e291455;
+}
+
+.forge-socket i:before,.forge-socket i:after {
+  position: absolute;
+  content: '';
+  width: 18px;
+  height: 3px;
+  background: #fff1c8;
+}
+
+.forge-socket i:after {
+  rotate: 90deg;
+}
+
+.forge-material[aria-pressed=true] i {
+  background: #216260;
+}
+
+.forge-material[aria-pressed=true] i:before {
+  width: 15px;
+  height: 8px;
+  background: none;
+  border: solid #fff0b5;
+  border-width: 0 0 3px 3px;
+  rotate: -45deg;
+  top: 11px;
+}
+
+.forge-material[aria-pressed=true] i:after {
+  display: none;
+}
+
+.forge-material:hover .forge-socket {
+  transform: translateY(-4px);
+}
+
+.forge-material:focus-visible,.forge-action:focus-visible {
+  outline: 3px solid #93592d;
+  outline-offset: 3px;
+}
+
+
+.forge-burst {
+  position: absolute;
+  left: 250px;
+  top: 10px;
+  width: 500px;
+  height: 500px;
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+}
+
+.forge-burst:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(closest-side,#fff8c2,#fdb52d66 53%,transparent);
+  opacity: 0;
+}
+
+.forge-burst i {
+  position: absolute;
+  top: 50%;
+  width: 3px;
+  height: 48px;
+  background: linear-gradient(transparent,#ffcc53,#fffdeb);
+  box-shadow: 0 0 9px #ffae22;
+  transform-origin: 50% 0;
+  opacity: 0;
+}
+
+.forge-sparks i {
+  position: absolute;
+  top: 53%;
+  left: 28%;
+  width: 12px;
+  height: 12px;
+  background: #ffe3a1;
+  clip-path: polygon(0 50%,40% 40%,50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%);
+  opacity: 0;
+}
+
+.forge-sparks i:nth-child(2) {
+  left: 37%;
+  top: 61%;
+  animation-delay: -1.7s;
+}
+
+.forge-sparks i:nth-child(3) {
+  left: 55%;
+  top: 70%;
+  animation-delay: -2.4s;
+}
+
+.forge-sparks i:nth-child(4) {
+  left: 73%;
+  animation-delay: -.5s;
+}
+
+.forge-sparks i:nth-child(5) {
+  left: 47%;
+  top: 37%;
+  animation-delay: -1.8s;
+}
+
+.forge-sparks i:nth-child(6) {
+  left: 61%;
+  top: 45%;
+  animation-delay: -1s;
+}
+
+@media(prefers-reduced-motion:no-preference){
+.forge-mandala {
+  animation: forge-spin 125s linear infinite;
+}
+
+.forge-gem {
+  animation: forge-in .38s ease-out both;
+}
+
+.forge-float {
+  animation: forge-idle 5s ease-in-out infinite;
+}
+
+.forge-sparks i {
+  animation: forge-fleck 3.3s ease-in infinite;
+}
+
+.forge-burst:before {
+  animation: forge-flash .95s ease-out both;
+}
+
+.forge-burst i {
+  animation: forge-ember .7s .2s ease-out both;
+}
+
+.forge-burst i:nth-child(even) {
+  animation-delay: .29s;
+  height: 26px;
+}
+
+.forge-lines,.forge-stat em[data-boost=true] {
+  animation: forge-read .28s ease-out both;
+}
+
+.enhancement-stat-increased {
+  animation: forge-gain 1.4s ease-out both;
+}
+
+}
+@media(prefers-reduced-motion:reduce){.forge-socket {
+  transition: none;
+}
+.enhancement-stat-increased {
+  color: #247550;
+}
+}
+@keyframes forge-spin{to {
+  rotate: 360deg;
+}
+}
+@keyframes forge-idle{0%,100% {
+  transform: translateY(3px);
+}
+50% {
+  transform: translateY(-6px);
+}
+}
+@keyframes forge-in{from {
+  opacity: .4;
+  scale: .93;
+}
+70% {
+  scale: 1.015;
+}
+}
+@keyframes forge-read{from {
+  opacity: .4;
+  translate: 0 6px;
+}
+}
+@keyframes forge-fleck{0% {
+  translate: 0 12px;
+}
+45% {
+  opacity: .96;
+}
+100% {
+  translate: 7px -68px;
+  opacity: 0;
+  scale: .4;
+}
+}
+@keyframes forge-flash{0% {
+  scale: 1.15;
+}
+25% {
+  opacity: .87;
+  scale: .55;
+}
+100% {
+  opacity: 0;
+  scale: 1.24;
+}
+}
+@keyframes forge-ember{from {
+  transform: translateY(60px);
+}
+25% {
+  opacity: 1;
+}
+to {
+  transform: translateY(245px) scaleY(.1);
+}
+}
+@keyframes forge-gain{30%,55% {
+  color: #147052;
+  background: #ffe5a4;
+  text-shadow: 0 0 10px #f1cf60;
+}
+}

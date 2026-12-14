@@ -1,0 +1,131 @@
+.map-region[data-id='deer'] {
+  --aura: #48ffa0;
+  --core: #ddffeb;
+}
+.map-region[data-id='dragon'] {
+  --aura: #ffb437;
+  --core: #fffccc;
+}
+.map-region[data-id='spider'] {
+  --aura: #d376ff;
+  --core: #ffe3ff;
+}
+.realm-light {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  color: var(--aura);
+  opacity: 0.78;
+  transition: opacity 0.32s;
+}
+.map-region:is(:hover, :focus-visible, [aria-pressed='true']) .realm-light {
+  opacity: 1;
+}
+.spirit-glow {
+  filter: drop-shadow(0 0 4px currentColor);
+}
+.spirit-bloom {
+  filter: blur(12px);
+}
+.spirit-haze {
+  filter: blur(3px);
+}
+.spirit-core {
+  stroke: var(--core);
+}
+.realm-island .spirit-core {
+  opacity: 0.48;
+}
+.realm-island .spirit-trace {
+  opacity: 0.87;
+}
+.realm-island[data-id='spider'] .spirit-glow {
+  filter: drop-shadow(0 0 4px #d376ff) drop-shadow(0 0 7px #e145ff);
+}
+.realm-island .realm-light {
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    transparent 40%,
+    color-mix(in srgb, var(--aura) 10%, transparent) 51%,
+    transparent 72%
+  );
+}
+.realm-island[aria-pressed='true'] .island-tag img {
+  filter: drop-shadow(0 0 7px var(--aura));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .spirit-trace {
+    animation: spirit-flow 4.6s linear infinite;
+  }
+  .spirit-pulse {
+    animation: spirit-breathe 3.6s ease-in-out infinite;
+  }
+  .spirit-twinkle {
+    animation: spirit-spark 3.7s ease-in-out infinite;
+  }
+  [data-id='spider'] .spirit-trace {
+    animation-delay: -1.3s;
+  }
+  [data-id='deer'] .spirit-trace {
+    animation-delay: -2.5s;
+  }
+}
+@keyframes spirit-flow {
+  from {
+    stroke-dashoffset: -100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes spirit-breathe {
+  50% {
+    opacity: 0.55;
+  }
+}
+@keyframes spirit-spark {
+  0%,
+  100% {
+    opacity: 0.32;
+    transform: scale(0.45);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1.22);
+  }
+  65% {
+    opacity: 0.72;
+    transform: scale(0.85);
+  }
+}
+
+.map-light {
+  position: absolute;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  opacity: 0.61;
+  transition: opacity 0.38s;
+}
+.realm-card .map-light {
+  width: 111.57%;
+  height: 107.5%;
+  left: -5.785%;
+  top: 0;
+}
+.realm-island .map-light {
+  width: 562px;
+  height: 594px;
+  left: -32px;
+  top: -32px;
+}
+.map-region:is([aria-pressed='true'], :hover, :focus-visible) .map-light {
+  opacity: 1;
+}
+.realm-card .map-light[data-lit] + .realm-light,
+.realm-island[data-id=dragon] .map-light[data-lit] + .realm-light,
+.realm-island[data-id=deer] .map-light[data-lit] + .realm-light > :not(.spirit-pulse) {
+  display: none;
+}

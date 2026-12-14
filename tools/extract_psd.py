@@ -1189,6 +1189,15 @@ def extract_gate_2(entries: list[AssetEntry]) -> None:
         notes="Large golden diamond weapon enhancement frame (empty)",
     )
 
+    # Layer 53 contains two identical ray rings. Export one centered around (569, 437).
+    enh_rays = composite_layer_indices("ui ux 3.psd", [53], crop_box=(345, 213, 793, 661), trim=False)
+    save_asset(
+        enh_rays, "hud/enhance_material_rays.png", entries,
+        asset_id="enhance_material_rays", gate=2, category="hud",
+        source_psd="ui ux 3.psd [53: left ring]",
+        notes="Gold rays centered on a single enhancement material socket",
+    )
+
     enh_mat_slot = composite_layer_indices("ui ux 3.psd", [60], trim=True, pad=4)
     save_asset(
         enh_mat_slot, "hud/enhance_material_slot.png", entries,
@@ -1403,7 +1412,7 @@ def extract_gate_3(entries: list[AssetEntry]) -> None:
         resize_max(char_nv2, 1300), "characters_maps/char_nv2_portrait.png", entries,
         asset_id="char_nv2_portrait", gate=3, category="characters",
         source_psd="ui ux 2.psd [07,08:NV2_PORTRAIT_FRONT_2K]",
-        notes="Ayame / Kitsune Maiden front portrait bust for Character Creator & Sheet",
+        notes="Ayame / Bird Maiden front portrait bust for Character Creator & Sheet",
     )
 
     char_yukina = composite_layer_indices("ui ux 6.psd", [6], trim=True, pad=6)
@@ -1510,7 +1519,7 @@ def extract_gate_3(entries: list[AssetEntry]) -> None:
     bg_specs = [
         ("bg_washi_character", "ui ux 1.psd", [0, 3, 4, 11, 12, 13, 14, 15, 16, 17, 71, 74], "Clean cream washi + watercolor scroll BG for Character Sheet"),
         ("bg_washi_clean", "ui ux 17.psd", [0], "Clean warm parchment washi BG for Settings & Skill Tree"),
-        ("bg_washi_enhance", "ui ux 3.psd", [0, 1, 2, 53, 54], "Clean golden orbit washi BG for Equipment Enhancement"),
+        ("bg_washi_enhance", "ui ux 3.psd", [0, 1, 2, 54], "Clean golden orbit washi BG for Equipment Enhancement"),
         ("bg_creator_sanctuary", "ui ux 2.psd", [0, 1, 2, 5, 6], "Clean sunlit cream-gold forest sanctuary BG for Character Creator"),
         ("bg_title_citadel", "ui ux 15.psd", [0, 1, 2], "Clean 3D twilight citadel + warm brush BG for Main Menu"),
         ("bg_loading_valley", "ui ux 5.psd", [0, 1, 2], "Clean 3D jade mountain valley BG for Loading Screen"),

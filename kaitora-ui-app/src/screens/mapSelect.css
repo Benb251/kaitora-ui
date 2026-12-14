@@ -1,0 +1,542 @@
+.map-select {
+  --gold: #ffdf99;
+  --ink: #24131b;
+  isolation: isolate;
+  background: #1b131c;
+}
+.map-select button {
+  cursor: pointer;
+}
+.map-select button:focus-visible {
+  outline: 3px solid #ffe597;
+  outline-offset: 5px;
+}
+.map-select :where(.map-modes button, .map-region, .realm-arrow) {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+.map-scenery,
+.map-scenery::after,
+.map-motes,
+.realm-islands {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.map-scenery {
+  isolation: isolate;
+}
+.map-scenery img {
+  transition:
+    opacity 0.48s,
+    scale 0.75s var(--k-ease);
+}
+.map-scenery img:first-child {
+  filter: blur(1.3px) brightness(0.85) saturate(1.06);
+  scale: 1.02;
+}
+.map-scenery img:last-child {
+  top: 102px;
+  filter: brightness(0.76) saturate(0.9) contrast(1.12);
+  mask-image: linear-gradient(transparent, #000 5%);
+}
+.map-select[data-mode='world'] {
+  background: #16172c;
+}
+.map-select[data-mode='cards'] .map-scenery img:last-child,
+.map-select[data-mode='world'] .map-scenery img:first-child {
+  opacity: 0;
+  scale: 1.08;
+}
+.map-scenery::after {
+  content: '';
+  background:
+    linear-gradient(#150a15bf, transparent 23%, transparent 60%, #170c17ed 92%),
+    radial-gradient(ellipse, #4d261400 34%, #170b1e91);
+}
+.map-select[data-mode='world'] .map-scenery::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 102px 0 -102px;
+  pointer-events: none;
+  background: url('/assets/characters_maps/bg_world_map_islands.png') center/100% 100%;
+  mask-image: radial-gradient(
+    ellipse 224px 250px at 994px 168px,
+    #0009 30%,
+    #000e 60%,
+    #000a 78%,
+    transparent 100%
+  );
+  filter: sepia(0.79) saturate(1.72) brightness(0.98);
+}
+.map-select[data-mode='world'] .map-scenery::after {
+  z-index: 2;
+  background: linear-gradient(#10122bcd 7%, #11163431 20%, transparent 47%, #12173330 67%, #100f23c4 91%);
+}
+.map-modes {
+  position: absolute;
+  z-index: 6;
+  top: 38px;
+  left: 536px;
+  display: flex;
+  background: linear-gradient(90deg, transparent, #23121dba 16% 84%, transparent);
+}
+.map-modes button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: 276px;
+  height: 64px;
+  font: 700 22px var(--k-font-display);
+  color: #eadaca;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 5px black;
+}
+.map-modes button::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #f5cd86aa 15% 85%, transparent);
+}
+.map-modes button[aria-pressed='true'],
+.map-modes button:hover {
+  color: var(--gold);
+  background: radial-gradient(ellipse at bottom, #ffa63155, transparent 68%);
+}
+.map-modes [aria-pressed='true']::before {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  width: 11px;
+  height: 11px;
+  background: #ffecb1;
+  border: 2px solid #b47b3b;
+  transform: rotate(45deg);
+  box-shadow: 0 0 12px orange;
+}
+.map-modes [aria-pressed='true']::after {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #ffc464, #fff4cb, #ffc464, transparent);
+}
+
+.realm-deck {
+  position: absolute;
+  inset: 110px 0 186px;
+  touch-action: pan-y;
+}
+.realm-deck button * {
+  pointer-events: none;
+}
+.realm-card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 560px;
+  height: 746px;
+  margin: -373px -280px;
+  transition:
+    transform 0.52s var(--k-ease),
+    opacity 0.35s;
+}
+.realm-card[data-slot='left'] {
+  transform: translate(-558px, 14px) scale(0.84);
+}
+.realm-card[data-slot='right'] {
+  transform: translate(558px, 14px) scale(0.84);
+}
+.realm-card[data-slot='center'] {
+  z-index: 3;
+  cursor: default;
+}
+.realm-art {
+  position: relative;
+  display: inline-block;
+  height: 100%;
+  vertical-align: top;
+  transition:
+    filter 0.38s,
+    transform 0.35s var(--k-ease);
+}
+.realm-art img {
+  display: block;
+  height: 100%;
+  transition: filter 0.3s;
+  filter: drop-shadow(0 15px 16px #140612b3);
+}
+.realm-card[aria-pressed='false'] img {
+  filter: brightness(0.83) saturate(0.92) drop-shadow(0 15px 16px #140612b3);
+}
+.realm-card:hover img {
+  filter: none;
+}
+.realm-card[aria-pressed='false']:hover .realm-art {
+  transform: translateY(-10px);
+}
+.realm-card[aria-pressed='true'] .realm-art img {
+  filter: drop-shadow(0 0 7px #ffe39e80)
+    drop-shadow(0 0 30px color-mix(in srgb, var(--aura) 54%, transparent));
+}
+.realm-glint {
+  position: absolute;
+  inset: 0;
+  mask: var(--art) center/contain no-repeat;
+  overflow: hidden;
+}
+.realm-title {
+  position: absolute;
+  inset: 77% 15% 10% 16%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  text-shadow: 0 2px 5px #11060a;
+  background: linear-gradient(90deg, transparent, #23100ee6 15% 85%, transparent);
+}
+.realm-title strong {
+  white-space: nowrap;
+  color: var(--gold);
+  font: 700 29px var(--k-font-display);
+  letter-spacing: 1px;
+}
+.realm-title span {
+  font: 500 16px/1.22 var(--k-font-body);
+  color: #fff4e0;
+  text-wrap: balance;
+  max-width: 95%;
+}
+.realm-card[data-id='deer'] .realm-title {
+  inset: 75% 17% 11% 20%;
+}
+.realm-card[data-id='spider'] .realm-title {
+  inset: 74% 15% 12%;
+}
+.realm-title::before,
+.realm-title::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 3%;
+  right: 3%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #f4c47c, transparent);
+}
+.realm-title::after {
+  top: 100%;
+}
+.realm-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 118px;
+  height: 190px;
+  filter: drop-shadow(0 0 10px #ffc1619c);
+}
+.realm-arrow img {
+  height: 100px;
+  transition: scale 0.25s;
+}
+.realm-arrow:hover img {
+  scale: 1.14;
+}
+.realm-arrow:active img {
+  scale: 0.95;
+}
+.realm-arrow:last-child {
+  right: 44px;
+}
+.realm-arrow:not(:last-child) {
+  left: 44px;
+}
+
+.realm-island {
+  position: absolute;
+  pointer-events: auto;
+  width: 498px;
+  height: 508px;
+  transform: translate(-50%, -100%);
+  display: flex;
+  justify-content: center;
+  align-items: end;
+}
+.island-tag {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 358px;
+  height: 89px;
+  gap: 4px;
+  background: linear-gradient(90deg, transparent, #131325ea 12% 88%, transparent);
+  text-shadow: 0 2px 4px #0d0614;
+  transition: transform 0.3s;
+}
+.island-tag::before,
+.island-tag::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 3%;
+  right: 3%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #ffd696, transparent);
+}
+.island-tag::after {
+  top: 100%;
+}
+.island-tag strong {
+  font: 700 25px var(--k-font-display);
+  letter-spacing: 1px;
+}
+.island-tag span {
+  color: var(--gold);
+  font: 600 18px var(--k-font-body);
+}
+.island-tag img {
+  position: absolute;
+  bottom: 87%;
+  width: 118px;
+  height: 63px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 5px #160915);
+}
+.realm-island:is(:hover, [aria-pressed='true']) .island-tag {
+  transform: translateY(-9px);
+  color: #ffedbb;
+  background: linear-gradient(90deg, transparent, #692b18 16%, #953f1c 50%, #692b18 84%, transparent);
+}
+
+.realm-island[aria-pressed='true']::after {
+  content: '';
+  position: absolute;
+  width: 17px;
+  height: 17px;
+  bottom: 0;
+  transform: rotate(45deg);
+  background: #fffac3;
+  border: 3px solid #c18744;
+  box-shadow:
+    0 0 0 2px #542111,
+    0 0 22px 5px #ffb332;
+}
+.island-lore {
+  position: absolute;
+  top: 723px;
+  left: 50%;
+  width: 676px;
+  transform: translateX(-50%);
+  text-align: center;
+  text-shadow: 0 2px 6px #060d22;
+}
+.island-lore strong {
+  color: var(--gold);
+  font: 700 34px var(--k-font-display);
+  letter-spacing: 2px;
+}
+.island-lore p {
+  margin: 9px auto 0;
+  font: 500 20px/1.55 var(--k-font-body);
+  text-wrap: balance;
+}
+.realm-islands::before {
+  content: '';
+  position: absolute;
+  inset: 52% 15% 0;
+  background: radial-gradient(ellipse, #11152ff5, transparent 68%);
+}
+
+.map-footer {
+  position: absolute;
+  inset: auto 0 0;
+  height: 176px;
+  display: grid;
+  grid-template-columns: 1fr 470px 1fr;
+  align-items: center;
+  gap: 38px;
+  color: #ffeed4;
+  background: linear-gradient(#22121655, #190d14ed);
+}
+.map-footer::before {
+  content: '';
+  position: absolute;
+  inset: 0 4% auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #d49654 20%, #fff0ac, #d49654 80%, transparent);
+}
+.map-footer span {
+  font: 600 19px var(--k-font-body);
+  color: #edce9a;
+}
+.map-encounter,
+.map-loot > div {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+}
+.map-encounter {
+  justify-self: end;
+}
+.map-encounter > div,
+.map-loot {
+  display: grid;
+  gap: 7px;
+}
+.map-encounter > div:first-child {
+  text-align: center;
+}
+.map-encounter > div + div {
+  padding-left: 35px;
+  border-left: 1px solid #ffc26766;
+  min-width: 348px;
+}
+.map-encounter b,
+.map-encounter strong,
+.map-loot b {
+  font: 700 26px/40px var(--k-font-display);
+  white-space: nowrap;
+}
+.map-encounter b {
+  font-size: 38px;
+  color: var(--gold);
+}
+.map-loot b {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 30px;
+}
+.map-loot img {
+  width: 39px;
+  height: 39px;
+  object-fit: contain;
+}
+.map-enter {
+  justify-self: center;
+}
+
+.map-footer::after {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: calc(50% - 6px);
+  width: 12px;
+  height: 12px;
+  transform: rotate(45deg);
+  background: #ffe7ab;
+  border: 2px solid #885229;
+  box-shadow: 0 0 9px #fcd28099;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .realm-deck,
+  .realm-islands {
+    animation: map-in 0.42s ease-out backwards;
+  }
+  .realm-card[aria-pressed='true'] .realm-art {
+    animation: map-lift 5.6s ease-in-out infinite;
+  }
+  .realm-card[aria-pressed='true'] .realm-glint::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      114deg,
+      transparent 31%,
+      #fff3aa32 44%,
+      #fff8ccad 48%,
+      #fff6ca2d 53%,
+      transparent 61%
+    );
+    mix-blend-mode: screen;
+    animation: map-gleam 6.4s 0.08s infinite backwards;
+  }
+  .map-encounter,
+  .map-loot > div,
+  .island-lore {
+    animation: map-in 0.3s ease-out;
+  }
+  .map-motes i {
+    position: absolute;
+    top: 0;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #fff1b4;
+    box-shadow: 0 0 7px 2px #fcb95791;
+    animation: map-drift linear infinite;
+  }
+  .map-motes i:nth-child(3n) {
+    width: 3px;
+    height: 3px;
+  }
+  .map-select[data-mode='cards'] .map-motes i:nth-child(even) {
+    width: 14px;
+    height: 8px;
+    background: #ffcfdb;
+    border-radius: 3px 85%;
+    box-shadow: none;
+    animation-direction: reverse;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .map-select,
+  .map-select * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+@keyframes map-lift {
+  50% {
+    translate: 0 -7px;
+  }
+}
+@keyframes map-gleam {
+  from {
+    transform: translateX(-110%);
+  }
+  23%,
+  to {
+    transform: translateX(115%);
+  }
+}
+@keyframes map-in {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+}
+
+@keyframes map-drift {
+  0% {
+    transform: translate(0, 989px);
+    opacity: 0;
+  }
+  24% {
+    opacity: 0.56;
+  }
+  60% {
+    transform: translate(77px, 400px) rotate(180deg);
+  }
+  86% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate(-26px, 100px) rotate(320deg);
+    opacity: 0;
+  }
+}
+
+/* Keep selection and swipe gestures within the horizontal deck. */
+.realm-deck {
+  user-select: none;
+}

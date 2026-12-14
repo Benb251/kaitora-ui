@@ -1,0 +1,128 @@
+.equipment-thread {
+  position: absolute;
+  left: 958px;
+  top: 180px;
+  width: 240px;
+  height: 610px;
+  z-index: 22;
+  pointer-events: none;
+  stroke: #b17b39;
+  stroke-width: 2;
+  fill: none;
+  filter: drop-shadow(1px 1px #fff9d9);
+}
+.equipment-knots { fill: #ffdb7f; stroke-width: 1.5; }
+.character-equipment {
+  position: absolute;
+  width: 124px;
+  height: 124px;
+  padding: 0;
+  z-index: 24;
+  background: none;
+  border: 0;
+  border-radius: 50%;
+  color: #fff3c0;
+  cursor: pointer;
+  --inlay: #f2c571;
+  --enamel: #915328;
+  --depth: #572d19;
+  --delay: 0s;
+}
+.character-equipment[data-rarity=epic] { --inlay: #ffbc95; --enamel: #994356; --depth: #4e1e36; }
+.character-equipment[data-rarity=rare] { --inlay: #a9edff; --enamel: #266a89; --depth: #172e4c; }
+.character-equipment[data-rarity=jade] { --inlay: #9ff4d2; --enamel: #287165; --depth: #123f40; }
+.character-equipment:nth-of-type(2) { --delay: -.8s; }
+.character-equipment:nth-of-type(3) { --delay: -1.6s; }
+.character-equipment:nth-of-type(4) { --delay: -2.4s; }
+.equipment-bezel {
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  border: 1.5px solid #8b5327;
+  background: linear-gradient(145deg,#a66728 6%, #fff9c6 27%, #eab364 41%, #864016 62%, #ffdb83 86%);
+  box-shadow: 0 0 0 2px #fff8df, 0 6px 12px #64351f59, inset 0 0 0 1px #fff1ae;
+  pointer-events: none;
+}
+.equipment-face {
+  position: absolute;
+  inset: 5px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 85%, var(--inlay) -25%, var(--enamel) 43%, var(--depth) 82%);
+  border: 2px solid #57301a;
+  box-shadow: inset 0 0 0 1px var(--inlay), inset 1px 4px 11px #210e1a94;
+}
+.equipment-face::before {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  background: center / cover url('/assets/hud/skilltree_medallion_center.png');
+  opacity: .16;
+  mix-blend-mode: screen;
+}
+.equipment-icon {
+  position: absolute;
+  height: 78px;
+  width: 78px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 2px #211013bf) drop-shadow(0 0 2px var(--inlay)) contrast(1.12) brightness(1.08);
+}
+/* Use a close-up in the medallion for the tall or narrow inventory renders. */
+[data-item=mikaela_blade] .equipment-icon { height: 350px; top: -22px; rotate: 32deg; transform-origin: 50% 19%; }
+[data-item=spirit_staff] .equipment-icon { height: 236px; top: -1px; rotate: 28deg; transform-origin: 50% 20%; }
+[data-item=spirit_bow] .equipment-icon { height: 125px; rotate: 32deg; }
+[data-item=pipe_kiseru] .equipment-icon { width: 150px; left: 10px; top: 15px; rotate: -27deg; transform-origin: 22% 35%; }
+.equipment-rank {
+  position: absolute;
+  z-index: 2;
+  right: -6px;
+  bottom: -3px;
+  min-width: 43px;
+  padding: 1px 5px 2px;
+  text-align: center;
+  background: linear-gradient(#68371c, #321a16);
+  border: 2px solid #ffe5a4;
+  border-radius: 3px 10px 3px 10px;
+  box-shadow: 0 2px 4px #4a281787;
+  font: 700 18px/1.15 var(--k-font-num);
+}
+.character-equipment:not([data-item]) .equipment-bezel { inset: 14px; opacity: .86; }
+.character-equipment:not([data-item]) .equipment-face { background: #c6aa79; border: 1px dashed #906a37; box-shadow: inset 0 0 8px #63391e52; }
+.character-equipment:not([data-item]) .equipment-icon { height: 54px; filter: brightness(.44) sepia(.75); opacity: .76; }
+.character-equipment:disabled { cursor: default; }
+.equipment-flare {
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  background: conic-gradient(transparent 72%, #ffe698bf 86%, #fff 94%, transparent 97%);
+  mask: radial-gradient(closest-side, transparent 84%, black 90%, black 97%, transparent);
+}
+.character-equipment:enabled:is(:hover,:focus-visible) .equipment-bezel {
+  box-shadow: 0 0 0 2px #fff8d8, 0 0 0 5px #d09340, 0 0 20px 6px #ffc23ca8;
+}
+.character-equipment:focus-visible { outline: 3px solid #216777; outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  .equipment-bezel { transition: transform .22s var(--k-ease), box-shadow .22s; }
+  .equipment-icon { transition: scale .24s var(--k-ease); }
+  .character-equipment:enabled:is(:hover,:focus-visible) .equipment-bezel { transform: scale(1.07); }
+  .character-equipment:enabled:is(:hover,:focus-visible) .equipment-icon { scale: 1.07; }
+  .character-equipment:enabled:active .equipment-bezel { transform: scale(.96); }
+  .equipment-flare { animation: equipment-orbit 6.4s var(--delay) linear infinite; }
+  .character-equipment:enabled:is(:hover,:focus-visible) .equipment-flare { animation: equipment-awake 1.7s linear infinite; }
+  .character-equipment:enabled .equipment-face::after {
+    content: '';
+    position: absolute;
+    inset: -35%;
+    background: linear-gradient(115deg, transparent 37%, #fff7c366 49%, transparent 57%);
+    animation: equipment-glaze 7s var(--delay) ease-in-out infinite;
+  }
+  @keyframes equipment-orbit {
+    0%, 100% { opacity: .25; }
+    25%, 55% { opacity: .95; }
+    100% { transform: rotate(1turn); }
+  }
+  @keyframes equipment-awake { to { transform: rotate(1turn); } }
+  @keyframes equipment-glaze { 0%, 76% { transform: translateX(-78%); } 97%, 100% { transform: translateX(78%); } }
+}

@@ -13,17 +13,17 @@ type Panel = {
 };
 const panels: Record<string, Panel> = {
   ayame: {
-    pivot: [158, 405], tip: [114, 471], length: 120, swing: 1.35,
+    pivot: [158, 405], tip: [114, 471], length: 120, swing: 0.85,
     contains: (x, y) => y > 402 && y < 550 && x < 215 - (y - 406) * 0.27,
     distance: (_, y) => y - 405,
   },
   yukina: {
-    pivot: [157, 356], tip: [157, 410], length: 100, swing: 1.65,
+    pivot: [157, 356], tip: [157, 410], length: 100, swing: 0.95,
     contains: (x, y) => y > 354 && y < 469 && x < 198,
     distance: (_, y) => y - 356,
   },
   jorogumo: {
-    pivot: [465, 372], tip: [497, 395], length: 76, swing: -1.9,
+    pivot: [465, 372], tip: [497, 395], length: 76, swing: -1.05,
     contains: (x, y) => y > 334 && y < 429 && x > 472 + Math.max(y - 393, 0) * 0.44,
     distance: (x, y) => x - 467 + 0.45 * (y - 370),
   },

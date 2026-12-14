@@ -1,3 +1,4 @@
+import { forgePlan } from '../data/forgePlan';
 import React, { createContext, useContext, useState, useCallback, useRef } from 'react';
 import {
   FactionId,
@@ -12,7 +13,10 @@ import {
 import { livePortraitPreview } from '../components/portrait/preview';
 import { sfx } from '../audio/sfx';
 
+import { readLooks, saveLook, type Appearance, type Looks } from '../components/creator/appearance';
+
 const preview = new URLSearchParams(window.location.search);
+const initialHero = INITIAL_HEROES.find(h => h.id === preview.get('hero'))?.id ?? 'akihiro';
 type CombatView = 'cinematic' | 'victory' | 'defeat';
 const initialResult = preview.get('result');
 const initialCombatView: CombatView = preview.get('screen') === 'combat' && (initialResult === 'victory' || initialResult === 'defeat')
@@ -20,17 +24,6 @@ const initialCombatView: CombatView = preview.get('screen') === 'combat' && (ini
 const previewRealm = preview.get('realm');
 const initialRealm: FactionId = previewRealm === 'dragon' || previewRealm === 'deer' || previewRealm === 'spider'
   ? previewRealm : preview.get('screen') === 'combat' ? 'spider' : 'dragon';
-
-export interface CreatorConfig {
-  category: 'preset' | 'hair' | 'face' | 'body' | 'voice';
-  subCategory: 'brow' | 'eye' | 'nose' | 'lips';
-  eyeStyle: number; // 0..3
-  irisColor: string;
-  brightness: number; // 0..100
-  saturation: number; // 0..100
-  irisSize: number; // 0..100
-  lockGaze: boolean;
-}
 
 export interface SettingsConfig {
   // Đồ họa
@@ -87,16 +80,6 @@ export const DEFAULT_SETTINGS: SettingsConfig = {
   aimAssist: true,
 };
 
-export const DEFAULT_CREATOR: CreatorConfig = {
-  category: 'face',
-  subCategory: 'eye',
-  eyeStyle: 0,
-  irisColor: '#81429E',
-  brightness: 65,
-  saturation: 35,
-  irisSize: 65,
-  lockGaze: false,
-};
 
 interface ToastMsg {
   id: number;
@@ -136,9 +119,8 @@ interface GameContextValue {
   upgradeSkillNode: (id: string) => boolean;
 
   // Creator
-  creator: CreatorConfig;
-  setCreator: React.Dispatch<React.SetStateAction<CreatorConfig>>;
-  resetCreator: () => void;
+  looks: Looks;
+  applyAppearance: (id: string, look: Appearance) => void;
 
   // Realm & Map
   selectedRealm: FactionId;
@@ -170,7 +152,7 @@ const GameContext = createContext<GameContextValue | null>(null);
 export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [screen, setScreen] = useState<ScreenId>(() => {
     const target = preview.get('screen');
-    if (target === 'loading' || target === 'mapselect' || target === 'combat') return target;
+    if (target === 'loading' || target === 'enhance' || target === 'creator' || target === 'mapselect' || target === 'combat') return target;
     return livePortraitPreview ? 'character' : 'title';
   });
   const [prevScreen, setPrevScreen] = useState<ScreenId>('title');
@@ -181,7 +163,7 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [shard, setShard] = useState(5724);
 
   const [heroes, setHeroes] = useState<HeroData[]>(INITIAL_HEROES);
-  const [selectedHeroId, setSelectedHeroId] = useState<string>('akihiro');
+  const [selectedHeroId, setSelectedHeroId] = useState<string>(initialHero);
 
   const [inventory, setInventory] = useState<InventoryItem[]>(INITIAL_INVENTORY);
   const [selectedEnhanceItemId, setSelectedEnhanceItemId] = useState<string>('mikaela_blade');
@@ -189,7 +171,7 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [skills, setSkills] = useState<SkillNode[]>(INITIAL_SKILLS);
   const [skillPoints, setSkillPoints] = useState<number>(3);
 
-  const [creator, setCreator] = useState<CreatorConfig>(DEFAULT_CREATOR);
+  const [looks, setLooks] = useState<Looks>(readLooks);
   const [selectedRealm, setSelectedRealm] = useState<FactionId>(initialRealm);
   const [combatView, setCombatView] = useState<CombatView>(initialCombatView);
   const rollCombatResult = useCallback(() => {
@@ -294,17 +276,13 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
         pushToast(`${item.name} đã đạt cấp cường hóa tối đa (+${item.maxLevel})!`, 'warn');
         return { ok: false, reason: 'Đã tối đa.' };
       }
-      const cost = item.enhanceCost + (item.level - 5) * 1200;
-      const finalCost = Math.max(4000, cost);
+      const { cost: finalCost, attack: bonusAtk, critRate: bonusCrit, attackSpeed: bonusSpd } = forgePlan(item, useCatalyst);
       if (crystal < finalCost) {
         sfx.error();
         pushToast(`Không đủ Pha Lê (cần ${finalCost.toLocaleString('vi-VN')})!`, 'warn');
         return { ok: false, reason: 'Thiếu pha lê.' };
       }
       setCrystal((c) => c - finalCost);
-      const bonusAtk = useCatalyst ? 6 : 4;
-      const bonusCrit = 2;
-      const bonusSpd = useCatalyst ? 7 : 5;
       const nextLv = item.level + 1;
       setInventory((prev) =>
         prev.map((it) =>
@@ -381,10 +359,10 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
     [skills, skillPoints, pushToast]
   );
 
-  const resetCreator = useCallback(() => {
-    setCreator(DEFAULT_CREATOR);
-    sfx.click();
-    pushToast('Đã khôi phục thông số ngoại hình mặc định.', 'info');
+  const applyAppearance = useCallback((id: string, look: Appearance) => {
+    const persisted = saveLook(id, look);
+    setLooks(old => ({ ...old, [id]: look }));
+    pushToast(persisted ? 'Đã lưu diện mạo của ' + INITIAL_HEROES.find(h => h.id === id)?.name + '.' : 'Trình duyệt chặn lưu. Diện mạo chỉ được giữ trong phiên này.', persisted ? 'success' : 'warn');
   }, [pushToast]);
 
   const applySettings = useCallback(
@@ -439,9 +417,8 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
         skills,
         skillPoints,
         upgradeSkillNode,
-        creator,
-        setCreator,
-        resetCreator,
+        looks,
+        applyAppearance,
         selectedRealm,
         setSelectedRealm,
         combatView,

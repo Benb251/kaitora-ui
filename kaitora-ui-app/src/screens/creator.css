@@ -1,0 +1,79 @@
+.creator-screen { overflow: hidden; color: #502f1e; }
+.creator-screen button { font-family: inherit; cursor:pointer; }
+.creator-screen button:disabled { cursor:default; opacity:.52; }
+.creator-screen :focus-visible, .atelier-panel label:has(input:focus-visible) {outline:3px solid #e7ac57; outline-offset:4px;}
+.creator-model { position:absolute; left:225px; width:1250px; height:1080px; top:0; filter:drop-shadow(0 15px 22px #48271942); }
+.creator-model canvas { width:100%; height:100%; pointer-events:none; mask-image:linear-gradient(90deg,transparent,#000 16%,#000 86%, transparent); }
+.creator-loading {position:absolute; inset:0; display:grid; place-items:center; font-size:27px;}
+.creator-loading button {background: #fff6db; padding:20px; color: #522a12; border:1px solid #915c2d;}
+
+.creator-screen { --gold:#ffda88; --cream:#fff2d4; --jade:#a8eee1; }
+.creator-screen button:disabled {opacity:.65}
+.creator-model {pointer-events:none;filter:drop-shadow(0 1px 2px #fff4c9) drop-shadow(0 14px 18px #572f1b45)}
+.creator-loading button {pointer-events:auto}
+.creator-loading {color:#5c301f; text-shadow:0 1px #fff9e7}
+.atelier-light {position:absolute;inset:0;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse at 42% 54%,#fffceda6,transparent 53%),linear-gradient(90deg,#db922318,transparent 18%,transparent 62%,#d58e2417 70%,transparent)}
+.atelier-sun,.atelier-reveal {position:absolute;left:850px;top:487px;translate:-50% -50%;border-radius:50%;width:884px;aspect-ratio:1}
+.atelier-sun {border:2px solid #c9903944;outline:1px solid #ad752836;outline-offset:13px;background:radial-gradient(closest-side,#fffaf0aa,transparent 78%,#ffdb7b35 96%,#cc792000);transition:scale .7s var(--k-ease)}
+.atelier-sun::before,.atelier-sun::after {position:absolute;content:'';inset:10px;border-radius:50%;border:1px dashed #b887373d}
+.atelier-sun::after {inset:-23px;border:4px dotted #d99c351f}
+.atelier-sun i {position:absolute;inset:22px;background:url('/assets/characters_maps/char_dragon_halo_emblem.png') center/contain no-repeat;opacity:.16}
+.atelier-light>i {position:absolute;width:6px;aspect-ratio:1;background:#fffcce;rotate:45deg;box-shadow:0 0 7px 2px #eaa839af,0 0 1px #fff;opacity:0}
+.atelier-light>i:nth-child(3n) {width:10px;background:#ffda87;clip-path:polygon(50% 0,62% 39%,100% 50%,62% 61%,50% 100%,38% 61%,0 50%,38% 39%);rotate:0deg}
+.creator-screen:is([data-focus=outfit],[data-focus=preset],[data-focus=trim]) .atelier-sun {scale:.83}
+.atelier-panel {isolation:isolate;position:absolute;right:0;top:0;width:560px;height:100%;padding:33px 61px 36px 67px;z-index:19;color:var(--cream);border-left:3px solid #94501e;box-shadow:-2px 0 #ffebaf,-10px 0 36px #49280d59,inset 12px 0 23px #220e10b3,inset -10px 0 18px #21080b73;
+  background:radial-gradient(ellipse at 50% -3%,#a7492e80,transparent 32%),linear-gradient(95deg,#371e1cfa,#573023ef 47%,#46201bf7),url('/assets/characters_maps/bg_washi_clean.png') center/cover}
+.atelier-panel::before {content:'';position:absolute;z-index:-1;inset:0;pointer-events:none;background:linear-gradient(#441a18a1,transparent 18%,#30161a33 51%,#260e18a1 89%,#8e46212b),radial-gradient(ellipse at 60% 110%,#c5682957,transparent 27%)}
+.atelier-frame {position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:-1}
+.atelier-heading {height:139px;text-align:center;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:5px 0 11px}
+.atelier-heading h2 {margin:0;display:grid;place-items:center;height:71px;font:600 49px/1 var(--k-font-calligraphy);color:#ffdd94}
+.atelier-heading .brush-signature svg {display:block;overflow:visible;width:auto;height:67px;filter:brightness(0) saturate(100%) invert(90%) sepia(24%) saturate(810%) hue-rotate(334deg) brightness(108%) drop-shadow(0 3px 3px #250c0d)}
+.atelier-heading .original-signature {width:200px;height:71px;color:transparent;background:linear-gradient(#fff2ba,#f6bc67);mask:url('/assets/characters_maps/name_akihiro_mask.png') center/contain no-repeat luminance}
+.atelier-heading h3 {margin:0;display:flex;align-items:center;justify-content:center;gap:19px;width:100%;color:#fff6de;font:700 31px/1.3 var(--k-font-display);text-transform:uppercase;letter-spacing:3px;text-shadow:0 3px 5px #1c0707}
+.atelier-heading h3::before,.atelier-heading h3::after {content:'';flex:1;height:13px;background:linear-gradient(90deg,transparent,#e7b769) left center/calc(100% - 12px) 1.5px no-repeat,linear-gradient(45deg,transparent 25%,#ebbb6d 25% 45%,#ffebba 50% 74%,transparent 74%) right/12px 12px no-repeat;clip-path:polygon(0 0,calc(100% - 7px) 0,100% 50%,calc(100% - 7px) 100%,0 100%)}
+.atelier-heading h3::after {scale:-1 1}
+.atelier-commands {position:absolute;bottom:167px;left:62px;right:57px;display:flex;padding-top:23px;background:url('/assets/frames_buttons/divider_gold_ornament.png') center top/100% 19px no-repeat}
+.atelier-commands button {display:flex;align-items:center;justify-content:center;gap:14px;flex:1;height:53px;font-size:22px;font-weight:600;border:0;background:none;color:#ffebc2;padding:0;transition:color .2s,filter .2s}
+.atelier-commands button+button {background:linear-gradient(transparent,#ddb278,transparent) left center/1px 82% no-repeat}
+.atelier-commands button[aria-pressed=true] {color:var(--jade)}
+.atelier-commands button:hover:enabled {color:#ffdc7d;filter:drop-shadow(0 0 7px #f08a378c)}
+.atelier-commands svg {color:#f6cc8b;width:25px}
+.atelier-panel .atelier-apply {position:absolute;bottom:49px;left:65px;filter:drop-shadow(0 7px 8px #21070dac)}
+.atelier-apply::after {content:'';position:absolute;inset:13px 29px;pointer-events:none;background:linear-gradient(112deg,transparent 38%,#ffe69755 48%,#fff3c7aa 50%,transparent 59%) 125% 0 / 350% 100% no-repeat;opacity:0}
+.atelier-tools {position:absolute;display:flex;left:53px;bottom:38px;z-index:19;width:331px;padding:17px 0 0;border-top:1px solid #b77c3590;background:linear-gradient(90deg,transparent,#fff7ddbc 34%,#fff6da96 67%,transparent)}
+.atelier-tools::before,.atelier-tools::after {content:'';position:absolute;top:-5px;width:9px;height:9px;rotate:45deg;background:#b87a35}
+.atelier-tools::after {right:0}
+.atelier-tools button {border:0;background:none;color:#61331e;font-size:21px;font-weight:bold;display:grid;place-items:center;gap:7px;width:50%;white-space:nowrap;text-shadow:0 1px #fff2d7}
+.atelier-tools button+button {background:linear-gradient(transparent,#b67835a3,transparent) 0 50% / 1px 83% no-repeat}
+.atelier-tools img {height:35px;width:44px;object-fit:contain;transition:transform .32s var(--k-ease)}
+.atelier-tools button:hover,.atelier-tools button[aria-pressed=true] {color:#94350f;filter:drop-shadow(0 0 7px #f8c563)}
+.atelier-tools button:hover img {transform:translateY(-4px) scale(1.07)}
+.atelier-tools button:first-child:hover img {transform:rotate(-44deg)}
+.atelier-camera {position:absolute;bottom:46px;left:850px;transform:translateX(-50%);padding:12px 28px;display:flex;align-items:center;gap:12px;background:#382019dc;color:#fff3cd;border:1px solid #e3b861;clip-path:polygon(0 50%,12px 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,12px 100%);font-size:18px;white-space:nowrap;}
+.atelier-dismiss {position:absolute;inset:0;z-index:80;display:grid;place-items:center;background:#160e09a3;}
+.atelier-dismiss>div {padding:36px 50px;text-align:center;background:#fff3d2;border:4px double #955622;}
+.atelier-dismiss button {padding:12px 21px;margin:6px;font-size:22px;background:#5d311d;color:#ffedc9;border:1px solid #b88646;}
+
+.atelier-camera {background:linear-gradient(100deg,#133e41ef,#225c5ee8,#123839ef);padding:14px 37px;font-size:22px;box-shadow:inset 0 0 0 4px #154548, inset 0 0 0 5px #ecc886}
+.atelier-dismiss>div {color:#522e1a;outline:2px solid #ffd494;outline-offset:4px;background:linear-gradient(#fffaea85,#ffebbb5e),url('/assets/characters_maps/bg_washi_clean.png') center/cover;box-shadow:0 24px 80px #250b0c99}
+.atelier-dismiss h2 {margin:4px 0 30px;font:700 37px var(--k-font-display)}
+.atelier-dismiss button {padding:14px 33px;min-width:144px;box-shadow:inset 0 0 0 3px #4c301e,inset 0 0 0 4px #bc8946}
+.atelier-dismiss button:last-child {background:#9e391a}
+.atelier-dismiss button:hover {filter:brightness(1.28)}
+@media (prefers-reduced-motion:no-preference) {
+ .creator-model[data-status=ready] {animation:atelier-model-in .48s var(--k-ease) both}
+ .atelier-sun i {animation:atelier-orbit 160s linear infinite}
+ .atelier-light>i {animation-name:atelier-pollen;animation-iteration-count:infinite;animation-timing-function:ease-in-out}
+ .atelier-reveal {border:3px solid #ffe4a0;box-shadow:inset 0 0 50px #ffdf88aa;animation:atelier-ring .82s ease-out both}
+ .atelier-heading h3,.atelier-dismiss>div,.atelier-camera {animation:atelier-caption .34s var(--k-ease) both}
+ .atelier-panel {animation:atelier-panel-in .46s var(--k-ease) both}
+ .creator-screen[data-dirty=true] .atelier-apply:enabled::after {animation:atelier-glint 4.6s ease infinite}
+ .atelier-apply:enabled:hover {filter:brightness(1.1) drop-shadow(0 0 15px #ffbf4b61)}
+}
+@keyframes atelier-orbit {to {rotate:360deg}}
+@keyframes atelier-panel-in {from {translate:32px 0;opacity:.25}}
+@keyframes atelier-model-in {from {opacity:0;translate:0 11px}}
+@keyframes atelier-pollen {0%,100% {opacity:0;translate:0 34px} 38% {opacity:.88} 80% {opacity:.1;translate:20px -87px} 100% {translate:8px -106px}}
+@keyframes atelier-caption {from {opacity:.2;scale:.95}}
+@keyframes atelier-ring {from {opacity:.85;scale:.66} to {opacity:0;scale:1.21}}
+@keyframes atelier-glint {0%,72% {opacity:0;background-position:120% 0} 78% {opacity:.87} 98%,100% {background-position:-20% 0;opacity:0}}

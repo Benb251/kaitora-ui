@@ -63,72 +63,65 @@
   .character-portrait { animation: none; }
 }
 
-.character-equipment::after {
-  content: '';
-  position: absolute;
-  inset: 12%;
-  border-radius: 50%;
-  pointer-events: none;
-  opacity: 0;
-  background: conic-gradient(transparent 65%, #ffd262 83%, #fffde2 93%, transparent);
-  mask-image: radial-gradient(closest-side, transparent 89%, #000 94%, #000 97%, transparent);
-  filter: drop-shadow(0 0 2px #f6ae38);
-}
-
-.character-equipment:is(:hover, :focus-visible)::after {
-  animation: equipment-sheen 580ms ease-out;
-}
-
-.character-equipment:focus-visible {
-  outline: 2px solid #834a22;
-  outline-offset: -10px;
-  border-radius: 50%;
-}
-
-@keyframes equipment-sheen {
-  from { opacity: 0; transform: rotate(-70deg); }
-  18%, 72% { opacity: 1; }
-  to { opacity: 0; transform: rotate(290deg); }
-}
-
-.character-stat-row {
-  display: grid;
-  grid-template-columns: 1fr 68px 114px 72px;
-  align-items: center;
-  font-size: 23px;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-
-.character-stat-head {
-  height: 32px;
-  font-size: 19px;
-  color: #694829;
-  text-align: right;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .character-screen .anim-breath,
-  .character-screen .anim-spin-slow,
-  .character-equipment:is(:hover, :focus-visible)::after {
-    animation: none;
-  }
-
-  .character-equipment:is(:hover, :focus-visible)::after {
-    opacity: 1;
-    background: #ffedb3;
-  }
+  .character-screen .anim-spin-slow { animation: none; }
 }
 
-/* The transparent corners of the active portrait overlap neighboring buttons. */
-.character-avatar {
-  pointer-events: none;
-}
-
-.character-avatar::after {
-  content: '';
+.portrait-exit {
   position: absolute;
-  inset: 0;
-  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
-  pointer-events: auto;
+  width: 886px;
+  height: 980px;
+  bottom: -24px;
+  z-index: 17;
+  pointer-events: none;
+  animation: portrait-leave 480ms ease-in both;
 }
+.portrait-exit .character-portrait { animation: none; }
+@keyframes portrait-leave { 58%, to { opacity: 0; translate: -16px 4px; scale: .98; } }
+@keyframes signature-in { from { opacity: .1; translate: 12px 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .hero-identity { animation: none; }
+  .portrait-exit { animation-duration: 1ms; visibility: hidden; }
+}
+
+.hero-identity h2 { margin: 0; }
+.brush-signature svg { display: block; overflow: visible; }
+.original-signature {
+  width: 278px;
+  height: 136px;
+  color: transparent;
+  background: linear-gradient(125deg, #303778, #405c9d 48%, #589f92 91%);
+  mask: url('/assets/characters_maps/name_akihiro_mask.png') center / contain no-repeat luminance;
+}
+
+.custom-preview { width:1080px; flex-shrink:0; height:1040px; filter:drop-shadow(0 10px 12px #4c230f48); }
+.custom-preview canvas { width:100%; height:100%; mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent); }
+.roster-view {
+  position: absolute;
+  left: 898px;
+  top: 44px;
+  z-index: 30;
+  display: flex;
+  gap: 3px;
+  padding: 3px;
+  background: #fff7e0e8;
+  box-shadow: 0 0 0 1px #a17540, 0 3px 8px #6e3c1226;
+  border-radius: 3px;
+}
+.roster-view button {
+  padding: 8px 18px;
+  cursor: pointer;
+  color: #5a381f;
+  background: transparent;
+  border: 0;
+  font: 600 20px/1.35 var(--k-font-body);
+}
+.roster-view button:hover { background: #edd5a1; }
+.roster-view button[aria-pressed=true] {
+  cursor: default;
+  background: linear-gradient(120deg, #165150, #267171);
+  color: #fff0c7;
+  box-shadow: inset 0 0 0 1px #cb9854, inset 0 0 0 3px #133b39;
+}
+.roster-view button:focus-visible { outline: 3px solid #ac5f1c; outline-offset: 3px; }

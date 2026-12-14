@@ -1,0 +1,54 @@
+.character-actions {
+  position: absolute;
+  bottom: 30px;
+  right: 89px;
+  display: flex;
+  align-items: center;
+  z-index: 25;
+  border-top: 1px solid #be955d80;
+  padding-top: 14px;
+}
+.character-actions::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  background: #bc9155;
+  transform: rotate(45deg);
+}
+.character-shortcut {
+  position: relative;
+  display: grid;
+  place-items: center;
+  gap: 4px;
+  padding: 0;
+  width: 152px;
+  height: 73px;
+  background: none;
+  border: none;
+  font: 600 20px var(--k-font-body);
+  color: #563318;
+  cursor: pointer;
+}
+.character-shortcut :is(span,svg) { color: #84532a; transition: transform 180ms var(--k-ease); }
+.shortcut-face {
+  width: 34px;
+  height: 34px;
+  mask: url(/assets/icons/icon_creator_face.png) center/contain no-repeat;
+  background: linear-gradient(#bc8340,#583118);
+}
+.character-shortcut + .character-shortcut::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  width: 1px;
+  height: 55%;
+  background: #b98c5373;
+}
+.character-shortcut:is(:hover,:focus-visible) { color: #964213; }
+.character-actions button:focus-visible { outline: 2px solid #a4672d; outline-offset: 2px; }
+@media (prefers-reduced-motion: no-preference) {
+  .character-shortcut:hover :is(span,svg) { transform: translateY(-3px); }
+}

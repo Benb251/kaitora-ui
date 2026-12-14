@@ -1,3 +1,4 @@
+import { attachRosterAura } from './rosterAura';
 import { attachAura } from './akihiroAura';
 import { rigRoster } from './rosterIdle';
 import { attachHem } from './akihiroHem';
@@ -39,7 +40,8 @@ export function startPortrait(canvas: HTMLCanvasElement, layers: HTMLImageElemen
   const params = new URLSearchParams(window.location.search);
   const fx = params.get('portrait') === 'live' ? params.get('fx') : null;
   const aura = main && fx !== 'off' && !params.has('hem')
-    ? attachAura(main.grip, fx === 'fire' ? 'fire' : 'storm', material, hem) : null;
+    ? attachAura(main.grip, fx === 'fire' ? 'fire' : 'storm', material, hem)
+    : 'anchors' in rig && fx !== 'off' ? attachRosterAura(id, rig.anchors) : null;
   if (panel) {
     const view = params.get('portrait') === 'live' && params.get('hem');
     material.visible = cord.visible = view !== 'solo';

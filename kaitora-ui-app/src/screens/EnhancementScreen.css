@@ -1,0 +1,109 @@
+.forge-preview {
+  position: absolute;
+  z-index: 16;
+  top: 604px;
+  left: 316px;
+  width: 644px;
+  color: #512f1b;
+  font: 600 24px var(--k-font-body);
+  text-align: center;
+}
+
+.forge-level {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 43px;
+  height: 76px;
+  font: 700 54px var(--k-font-num);
+}
+
+.forge-level svg {
+  width: 70px;
+  fill: #be762c;
+}
+.forge-level b:nth-child(3),.forge-stat strong {
+  color: #226a49;
+}
+.forge-level span {
+  font-size: 27px;
+}
+
+.forge-lines {
+  position: relative;
+  margin: 9px auto 15px;
+  padding: 10px 25px;
+  width: 600px;
+  background: linear-gradient(90deg,transparent,#fff8e2c9 12% 88%,transparent);
+  border-block: 1px solid;
+  border-image: linear-gradient(90deg,transparent,#ab6f2b 18% 82%,transparent) 1;
+}
+
+.forge-stat {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 36px 1fr 80px 60px 80px 95px;
+  height: 50px;
+  font-variant-numeric: tabular-nums;
+}
+
+.forge-stat+.forge-stat {
+  border-top: 1px solid #94531b30;
+}
+
+.forge-stat svg {
+  width: 26px;
+  stroke: #ad6622;
+  stroke-width: 2;
+  fill: none;
+  stroke-linejoin: round;
+}
+
+.forge-stat span {
+  text-align: left;
+  text-transform: uppercase;
+  font-size: 21px;
+}
+
+.forge-stat i {
+  width: 11px;
+  height: 11px;
+  rotate: 45deg;
+  border: solid #ad6828;
+  border-width: 2px 2px 0 0;
+  justify-self: center;
+}
+
+.forge-stat em {
+  font: 600 20px var(--k-font-body);
+  color: #2d6344;
+  justify-self: end;
+  background: linear-gradient(90deg,transparent,#7aac6130,transparent);
+  min-width: 78px;
+}
+
+.forge-stat em[data-boost=true] {
+  background: #195954;
+  color: #ffedc0;
+  clip-path: polygon(8% 0,92% 0,100% 50%,92% 100%,8% 100%,0 50%);
+}
+
+.forge-action .g-btn-label img {
+  height: 32px;
+  margin: 0 9px 0 22px;
+}
+.forge-action .g-btn-label b {
+  font: 700 30px var(--k-font-num);
+}
+
+.forge-balance {
+  margin: 2px 0;
+  font-size: 21px;
+  color: #5c341f;
+}
+.forge-balance[data-short=true] {
+  color: #962a19;
+}
+
+
+.forge-stat b:last-child { grid-column: 5 / 7; text-align: right; color: #226a49; }

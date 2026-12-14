@@ -1,0 +1,143 @@
+.hero-details {
+  --ink: #422515;
+  --secondary: #6e4528;
+  --accent: #954320;
+  --boost: #12694d;
+  --metal: #a37235;
+  --rule: #af813d63;
+  --wash: #b77c2815;
+  --paper: linear-gradient(110deg,#fffbeced,#fff9e6db 53%,#ffedc8d9);
+  position: absolute;
+  z-index: 24;
+  left: 1326px;
+  width: 496px;
+  top: 159px;
+  color: var(--ink);
+}
+.hero-details::before, .hero-details::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  inset: -38px -48px -34px;
+  clip-path: polygon(0 23px,23px 0,calc(100% - 23px) 0,100% 23px,100% calc(100% - 23px),calc(100% - 23px) 100%,23px 100%,0 calc(100% - 23px));
+}
+.hero-details::before {
+  background: linear-gradient(140deg,#81512a,#e7be6c 16%,#a66b2f 29%,#ffe3a0 58%,#a47433 86%,#eed58e);
+}
+.hero-details::after {
+  inset: -36px -46px -32px;
+  background: var(--paper), url('/assets/characters_maps/bg_washi_clean.png') 67% center / cover;
+  outline: 1.5px solid var(--rule);
+  outline-offset: -9px;
+  box-shadow: inset 0 0 45px #b9863938;
+}
+.character-screen[data-panel=ink] .hero-details {
+  --ink: #fff2d7;
+  --secondary: #e9d4ac;
+  --accent: #ffd182;
+  --boost: #89ecd0;
+  --metal: #efc270;
+  --rule: #e2bb7666;
+  --wash: #ffe5a314;
+  --paper: linear-gradient(135deg,#18414bf7,#0a242bf7 65%,#123943f2);
+}
+.character-screen[data-panel=ink] .hero-identity h2 { filter: brightness(2.45) saturate(.48); }
+.character-screen .currency-pill { filter: drop-shadow(0 4px 4px #6d391845); }
+.character-screen .currency-pill-val { font-size: 23px; }
+.hero-identity {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  height: 118px;
+  position: relative;
+  border-bottom: 2px solid var(--metal);
+}
+.hero-identity::before, .hero-skills-heading::after {
+  content: '';
+  position: absolute;
+  background: var(--metal);
+  width: 9px;
+  height: 9px;
+  transform: rotate(45deg);
+  right: 0;
+  bottom: -5.5px;
+}
+.hero-level {
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  position: relative;
+  margin-bottom: 15px;
+  width: 107px;
+  height: 46px;
+  font: 700 25px/1 var(--k-font-num);
+  color: #ffedb9;
+  background: linear-gradient(145deg,#b67931,#ffe07c,#995326);
+}
+.hero-level, .hero-level::before { clip-path: polygon(0 50%,12px 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,12px 100%); }
+.hero-level::before { content: ''; position: absolute; z-index: -1; inset: 2px; background: linear-gradient(#316068,#15333d); }
+.hero-subtitle { display: flex; align-items: center; gap: 15px; font-size: 23px; font-weight: 700; margin: 13px 0 7px; line-height: 32px; }
+.hero-subtitle span { font-size: 18px; color: var(--secondary); }
+.hero-subtitle span::before { content: '◆'; color: var(--metal); font-size: 12px; margin-right: 12px; vertical-align: 2px; }
+.character-stat-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 66px 119px 79px;
+  align-items: center;
+  text-align: right;
+  padding-right: 9px;
+  font: 600 24px/1 var(--k-font-num);
+  height: 47px;
+  font-variant-numeric: tabular-nums;
+  border-bottom: 1px solid var(--rule);
+}
+.character-stat-row:nth-child(even) { background: linear-gradient(90deg,transparent,var(--wash) 13%,var(--wash)); }
+.character-stat-row span:first-child { display: flex; align-items: center; gap: 11px; font: 700 21px var(--k-font-body); letter-spacing: .65px; }
+.character-stat-row svg { color: var(--metal); margin-left: 4px; }
+.character-stat-row:not(.character-stat-head) span:nth-child(3) { color: var(--boost); }
+.character-stat-row strong { color: var(--accent); font-size: 27px; }
+.character-stat-head { height: 31px; font: 600 18px var(--k-font-body); color: var(--secondary); }
+.hero-skills-heading { position: relative; display: flex; align-items: center; gap: 14px; font-size: 21px; letter-spacing: 1.6px; line-height: 30px; margin: 24px 0 15px; }
+.hero-skills-heading::before { content: ''; height: 1.5px; flex: 1; order: 1; background: var(--metal); }
+.hero-skills-heading::after { bottom: 10px; }
+.hero-skills { display: flex; justify-content: space-between; margin-bottom: 28px; }
+.hero-skills button {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  border: 2px solid #ab7133;
+  border-radius: 13px 3px;
+  background: radial-gradient(ellipse at bottom,#427474,#193944 75%);
+  box-shadow: inset 0 0 0 2px #ffdc90, inset 0 0 0 5px #172f36, 0 4px 6px #39170842;
+}
+.hero-skills button::before { content: ''; position: absolute; inset: 4px; opacity: .14; background: url('/assets/hud/skilltree_medallion_center.png') center / 130%; }
+.hero-skills img { width: 54px; height: 54px; object-fit: contain; filter: drop-shadow(1px 2px 3px #351606b3); }
+.hero-skills button:is(:hover,:focus-visible) { background: radial-gradient(ellipse at bottom,#61b197,#23585d 75%); box-shadow: inset 0 0 0 3px #ffecaa,0 0 12px #ffbb3b; }
+.hero-details button:focus-visible { outline: 3px solid var(--metal); outline-offset: 3px; }
+.hero-upgrade { margin-left: 17px; filter: drop-shadow(0 6px 6px #813c193d); }
+.hero-price { display: flex; align-items: center; justify-content: center; gap: 9px; font-size: 20px; font-weight: 600; height: 33px; margin-top: 4px; }
+.hero-price img { width: 30px; height: 30px; object-fit: contain; }
+.hero-price strong { font: 700 22px var(--k-font-num); color: var(--accent); }
+.hero-price span::before { content: '✦'; margin: 0 14px 0 6px; color: var(--metal); }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-identity { animation: signature-in .42s var(--k-ease) both; }
+  .hero-stats strong, .hero-level { animation: hero-stat-arrive .48s var(--k-ease) both; }
+  .hero-skills button { transition: transform .2s var(--k-ease), box-shadow .2s; }
+  .hero-skills button:is(:hover,:focus-visible) { transform: translateY(-4px); }
+  .hero-upgrade::after {
+    content: '';
+    position: absolute;
+    pointer-events: none;
+    inset: 11% 6%;
+    clip-path: polygon(0 0,100% 0,100% 18%,94% 50%,100% 82%,100% 100%,0 100%,0 82%,6% 50%,0 18%);
+    background: linear-gradient(110deg,transparent 34%, #ffe19359 43%,#fff6c77a 45%,transparent 54%) 135% 0 / 350% 100%;
+    animation: hero-button-sheen 6.5s ease-in-out infinite;
+  }
+  @keyframes hero-button-sheen { 0%, 67% { background-position-x: 135%; } 90%, 100% { background-position-x: -30%; } }
+  @keyframes hero-stat-arrive { from { opacity: .3; transform: translateY(5px); } }
+}

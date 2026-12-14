@@ -1,370 +1,143 @@
-import React, { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useGame } from '../state/gameStore';
-import { REALMS, FactionId } from '../data/gameData';
+import { REALMS, type FactionId } from '../data/gameData';
 import { ScreenHeader } from '../components/ScreenHeader';
 import { GameButton } from '../components/GameButton';
-import { AmbientParticles } from '../components/AmbientParticles';
+import { RealmCards, WorldIslands } from '../components/map/RealmViews';
 import { sfx } from '../audio/sfx';
+import './mapSelect.css';
 
-export const MapSelectScreen: React.FC = () => {
-  const { selectedRealm, setSelectedRealm, navigate } = useGame();
-  const [viewMode, setViewMode] = useState<'carousel' | 'world'>('carousel');
+const currencies = { gold: 'Vàng', crystal: 'Pha lê linh hồn', shard: 'Mảnh Ảnh Giới' } as const;
+const rewardTypes = Object.keys(currencies) as (keyof typeof currencies)[];
+const modes = [
+  {
+    id: 'cards',
+    label: 'Thẻ vùng đất',
+    icon: 'M8 4h12v20H8z M5 6 1 8l4 15m18-17 4 2-4 15M14 9l3 5-3 5-3-5z',
+  },
+  { id: 'world', label: 'Bản đồ thế giới', icon: 'M2 7l8-4 8 4 8-4v18l-8 4-8-4-8 4z M10 3v18M18 7v18' },
+] as const;
 
-  const activeIdx = REALMS.findIndex((r) => r.id === selectedRealm);
-  const currentRealm = REALMS[activeIdx] || REALMS[1];
+export function MapSelectScreen() {
+  const { selectedRealm, setSelectedRealm, navigate, helpModal } = useGame();
+  const [mode, setMode] = useState<'cards' | 'world'>(() =>
+    new URLSearchParams(window.location.search).get('view') === 'world' ? 'world' : 'cards',
+  );
+  const current = REALMS.find((r) => r.id === selectedRealm) ?? REALMS[1];
+  const index = REALMS.indexOf(current);
+  const enter = () => navigate('combat', true);
 
-  const cycle = (dir: -1 | 1) => {
+  function switchMode(id: typeof mode) {
+    if (mode === id) return;
     sfx.tab();
-    const nextIdx = (activeIdx + dir + REALMS.length) % REALMS.length;
-    setSelectedRealm(REALMS[nextIdx].id);
-  };
+    setMode(id);
+  }
 
-  // Order cards so active card is always centered (left, center, right)
-  const leftIdx = (activeIdx - 1 + REALMS.length) % REALMS.length;
-  const rightIdx = (activeIdx + 1) % REALMS.length;
-  const slots = [
-    { realm: REALMS[leftIdx], pos: 'left' as const },
-    { realm: REALMS[activeIdx], pos: 'center' as const },
-    { realm: REALMS[rightIdx], pos: 'right' as const },
-  ];
+  function select(id: FactionId) {
+    if (id === current.id) return;
+    sfx.tab();
+    setSelectedRealm(id);
+  }
+
+  function cycle(step: number) {
+    select(REALMS[(index + step + REALMS.length) % REALMS.length].id);
+  }
+
+  useEffect(() => {
+    if (helpModal) return;
+    function onKey(event: KeyboardEvent) {
+      if (event.altKey || event.metaKey || event.ctrlKey || event.defaultPrevented) return;
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      if (event.repeat) return;
+      const step = event.key === 'ArrowLeft' ? -1 : 1;
+      cycle(step);
+      if (document.activeElement?.matches('.map-region')) {
+        const regions = document.querySelectorAll<HTMLButtonElement>('.map-region');
+        regions[(index + step + regions.length) % regions.length]?.focus({ preventScroll: true });
+      }
+    }
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [index, helpModal, setSelectedRealm]);
 
   return (
-    <div className="screen-root">
-      <img
-        className="screen-bg"
-        src={
-          viewMode === 'carousel'
-            ? '/assets/characters_maps/bg_map_select_shrine.png'
-            : '/assets/characters_maps/bg_world_map_islands.png'
-        }
-        alt="Map Background"
-      />
-      <AmbientParticles mode={viewMode === 'carousel' ? 'sakura' : 'gold'} count={32} />
-
+    <div className="screen-root map-select" data-mode={mode} data-realm={current.id}>
+      <div className="map-scenery" aria-hidden="true">
+        <img className="screen-bg" src="/assets/characters_maps/bg_map_select_shrine.png" alt="" />
+        <img className="screen-bg" src="/assets/characters_maps/bg_world_map_islands.png" alt="" />
+      </div>
       <ScreenHeader
         title="BẢN ĐỒ"
-        helpTitle="HƯỚNG DẪN · CHỌN VÙNG ĐẤT"
-        helpBody="Xoay giữa 3 vùng đất (Vực Vô Diện, Vô Danh Cựu Cung, Tàng Ty Viện) hoặc chuyển sang chế độ Bản Đồ Thế Giới 3 Đảo Bay. Nhấn CHỌN BẢN ĐỒ để tiến thẳng vào đấu trường giao tranh của vùng đó."
+        helpTitle="CHỌN VÙNG ĐẤT"
+        helpBody="Chọn thẻ hoặc vuốt ngang để đổi vùng. Trên bản đồ thế giới, chọn một hòn đảo để xem thông tin. Bạn cũng có thể dùng phím ← và →. Nhấn Vào trận hoặc nhấp đúp vào đảo để bắt đầu. Cấp đề xuất chỉ để tham khảo."
       />
-
-      {/* Mode Switcher Pill — cleanly aligned in top header lane (zero overlap with Dragon Crest or World Pin) */}
-      <div
-        style={{
-          position: 'absolute',
-          top: 44,
-          left: 520,
-          zIndex: 45,
-          display: 'flex',
-          gap: 14,
-        }}
-      >
-        <GameButton
-          variant={viewMode === 'carousel' ? 'menu_active' : 'dark_secondary'}
-          width={220}
-          height={52}
-          fontSize={17}
-          onClick={() => setViewMode('carousel')}
-        >
-          THẺ VÙNG ĐẤT
-        </GameButton>
-        <GameButton
-          variant={viewMode === 'world' ? 'menu_active' : 'dark_secondary'}
-          width={242}
-          height={52}
-          fontSize={17}
-          onClick={() => setViewMode('world')}
-        >
-          BẢN ĐỒ THẾ GIỚI
-        </GameButton>
+      <div className="map-modes" role="group" aria-label="Chế độ hiển thị">
+        {modes.map(({ id, label, icon }) => (
+          <button
+            type="button"
+            key={id}
+            aria-pressed={mode === id}
+            onPointerUp={(event) => {
+              // A fling can suppress the browser's next synthetic click.
+              if (event.pointerType !== 'touch' || !event.isPrimary) return;
+              const hit = document.elementFromPoint(event.clientX, event.clientY);
+              if (event.currentTarget.contains(hit)) switchMode(id);
+            }}
+            onClick={() => switchMode(id)}
+          >
+            <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
+              <path d={icon} fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
+            </svg>
+            {label}
+          </button>
+        ))}
       </div>
-
-      {viewMode === 'carousel' ? (
-        <>
-          {/* Left / Right Carousel Arrows */}
-          <button
-            type="button"
-            aria-label="Previous Map"
-            onClick={() => cycle(-1)}
-            style={{
-              position: 'absolute',
-              left: 96,
-              top: '50%',
-              transform: 'translateY(-50%)',
-              background: 'none',
-              border: 'none',
-              cursor: 'pointer',
-              zIndex: 30,
-              padding: 12,
-              filter: 'drop-shadow(0 0 12px rgba(255, 224, 150, 0.7))',
-            }}
-          >
-            <img src="/assets/frames_buttons/arrow_carousel_left.png" alt="<" style={{ height: 114 }} />
-          </button>
-
-          <button
-            type="button"
-            aria-label="Next Map"
-            onClick={() => cycle(1)}
-            style={{
-              position: 'absolute',
-              right: 96,
-              top: '50%',
-              transform: 'translateY(-50%)',
-              background: 'none',
-              border: 'none',
-              cursor: 'pointer',
-              zIndex: 30,
-              padding: 12,
-              filter: 'drop-shadow(0 0 12px rgba(255, 224, 150, 0.7))',
-            }}
-          >
-            <img src="/assets/frames_buttons/arrow_carousel_right.png" alt=">" style={{ height: 114 }} />
-          </button>
-
-          {/* 3 Vertical Map Cards */}
-          {slots.map(({ realm, pos }) => {
-            const isCenter = pos === 'center';
-            const leftPx = pos === 'left' ? 430 : pos === 'center' ? 960 : 1490;
-            const topPx = isCenter ? 515 : 535;
-            const cardH = isCenter ? 760 : 620;
-
-            return (
-              <div
-                key={realm.id}
-                onClick={() => {
-                  if (!isCenter) {
-                    sfx.tab();
-                    setSelectedRealm(realm.id);
-                  }
-                }}
-                style={{
-                  position: 'absolute',
-                  left: leftPx,
-                  top: topPx,
-                  transform: 'translate(-50%, -50%)',
-                  height: cardH,
-                  cursor: isCenter ? 'default' : 'pointer',
-                  zIndex: isCenter ? 26 : 20,
-                  filter: isCenter
-                    ? 'drop-shadow(0 0 36px rgba(255, 214, 126, 0.78))'
-                    : 'brightness(0.76) saturate(0.88) drop-shadow(0 14px 28px rgba(0,0,0,0.65))',
-                  transition: 'all 260ms var(--k-ease)',
-                }}
-              >
-                <img
-                  src={realm.cardImg}
-                  alt={realm.name}
-                  style={{ height: '100%', width: 'auto', display: 'block' }}
-                />
-
-                {/* Dynamic Realm Title & Subtitle Overlay */}
-                <div
-                  style={{
-                    position: 'absolute',
-                    left: '12%',
-                    right: '12%',
-                    bottom: isCenter ? 92 : 76,
-                    textAlign: 'center',
-                    pointerEvents: 'none',
-                  }}
-                >
-                  <div
-                    style={{
-                      fontFamily: 'var(--k-font-display)',
-                      fontSize: isCenter ? 26 : 20,
-                      fontWeight: 700,
-                      letterSpacing: 1.5,
-                      color: '#FFE59C',
-                      textShadow: '0 2px 8px rgba(0, 0, 0, 0.95)',
-                    }}
-                  >
-                    {realm.name}
-                  </div>
-                  <div
-                    style={{
-                      fontSize: isCenter ? 12 : 10,
-                      letterSpacing: 0.8,
-                      color: '#EFE3C8',
-                      marginTop: 4,
-                      textShadow: '0 1px 6px rgba(0, 0, 0, 0.95)',
-                    }}
-                  >
-                    {realm.subtitle}
-                  </div>
-                  {isCenter && (
-                    <div
-                      style={{
-                        marginTop: 8,
-                        display: 'inline-block',
-                        padding: '3px 12px',
-                        background: 'rgba(34, 18, 10, 0.82)',
-                        border: '1px solid rgba(245, 217, 147, 0.6)',
-                        fontSize: 13,
-                        color: '#F5D993',
-                      }}
-                    >
-                      Đề xuất Cấp {realm.recommendedLv} · Boss: {realm.bossName}
-                    </div>
-                  )}
-                </div>
-              </div>
-            );
-          })}
-
-          {/* Bottom Enter Map CTA */}
-          <div
-            style={{
-              position: 'absolute',
-              left: '50%',
-              bottom: 42,
-              transform: 'translateX(-50%)',
-              zIndex: 30,
-            }}
-          >
-            <GameButton
-              variant="cta_primary"
-              width={408}
-              height={96}
-              fontSize={30}
-              onClick={() => navigate('combat', true)}
-            >
-              CHỌN BẢN ĐỒ
-            </GameButton>
-          </div>
-        </>
+      {mode === 'cards' ? (
+        <RealmCards activeIndex={index} select={select} cycle={cycle} />
       ) : (
-        <>
-          {/* WORLD MAP MODE (3 Floating Sky Islands from maptong.png) */}
-          {REALMS.map((realm) => {
-            const active = realm.id === selectedRealm;
-            return (
-              <button
-                key={realm.id}
-                type="button"
-                onClick={() => {
-                  sfx.click();
-                  setSelectedRealm(realm.id as FactionId);
-                }}
-                onDoubleClick={() => navigate('combat', true)}
-                style={{
-                  position: 'absolute',
-                  left: realm.worldPin.x,
-                  top: realm.worldPin.y,
-                  transform: 'translate(-50%, -100%)',
-                  background: 'transparent',
-                  border: 'none',
-                  cursor: 'pointer',
-                  zIndex: active ? 28 : 22,
-                  display: 'flex',
-                  flexDirection: 'column',
-                  alignItems: 'center',
-                  animation: active ? 'pinBounce 1.8s ease-in-out infinite' : 'none',
-                }}
-              >
-                <div
-                  style={{
-                    padding: '8px 18px',
-                    background: active
-                      ? 'linear-gradient(180deg, rgba(186, 98, 36, 0.96), rgba(114, 48, 22, 0.96))'
-                      : 'rgba(32, 22, 16, 0.88)',
-                    border: active ? '2px solid #FFE296' : '1.5px solid #B68F52',
-                    boxShadow: active ? '0 0 24px rgba(255, 214, 118, 0.9)' : '0 8px 20px rgba(0,0,0,0.65)',
-                    color: '#FFF8E6',
-                    fontFamily: 'var(--k-font-display)',
-                    fontSize: 20,
-                    fontWeight: 700,
-                    letterSpacing: 1.5,
-                    whiteSpace: 'nowrap',
-                  }}
-                >
-                  ✦ {realm.name} (Lv.{realm.recommendedLv})
-                </div>
-                <div
-                  style={{
-                    width: 18,
-                    height: 18,
-                    marginTop: 6,
-                    transform: 'rotate(45deg)',
-                    background: active ? '#FFE296' : '#58D6C8',
-                    border: '2px solid #2A1910',
-                    boxShadow: '0 0 14px rgba(255, 226, 150, 0.95)',
-                  }}
-                />
-              </button>
-            );
-          })}
-
-          {/* Bottom Teal Subtitle Banner (matching ui ux 14.png) */}
-          <div
-            style={{
-              position: 'absolute',
-              left: '50%',
-              bottom: 122,
-              transform: 'translateX(-50%)',
-              width: 1120,
-              height: 126,
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              justifyContent: 'center',
-              zIndex: 25,
-            }}
-          >
-            <img
-              src="/assets/hud/hud_subtitle_plate_teal.png"
-              alt=""
-              style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'fill' }}
-            />
-            <div
-              style={{
-                position: 'relative',
-                zIndex: 2,
-                fontFamily: 'var(--k-font-display)',
-                fontSize: 22,
-                fontWeight: 700,
-                color: '#FFE79E',
-                letterSpacing: 1.5,
-              }}
-            >
-              {currentRealm.name} — {currentRealm.bossName}
-            </div>
-            <div
-              style={{
-                position: 'relative',
-                zIndex: 2,
-                maxWidth: 820,
-                textAlign: 'center',
-                fontSize: 17,
-                color: '#F2FFF9',
-                marginTop: 6,
-                textShadow: '0 2px 6px rgba(0, 0, 0, 0.85)',
-              }}
-            >
-              {currentRealm.lore}
-            </div>
-          </div>
-
-          <div
-            style={{
-              position: 'absolute',
-              left: '50%',
-              bottom: 24,
-              transform: 'translateX(-50%)',
-              zIndex: 28,
-            }}
-          >
-            <GameButton
-              variant="cta_primary"
-              width={420}
-              height={88}
-              fontSize={24}
-              onClick={() => navigate('combat', true)}
-            >
-              VÀO TRẬN NGAY
-            </GameButton>
-          </div>
-        </>
+        <WorldIslands active={current} select={select} enter={enter} />
       )}
+      <div className="map-motes" aria-hidden="true">
+        {Array.from({ length: 22 }, (_, i) => (
+          <i
+            key={i}
+            style={{
+              left: ((i * 37) % 101) + '%',
+              animationDelay: -((i * 7.34) % 18) + 's',
+              animationDuration: 12 + (i % 8) + 's',
+            }}
+          />
+        ))}
+      </div>
+      <footer className="map-footer">
+        <div className="map-encounter" key={current.id} aria-live="polite" aria-atomic="true">
+          <div>
+            <span>Cấp đề xuất</span>
+            <b>{current.recommendedLv}</b>
+          </div>
+          <div>
+            <span>Thủ lĩnh</span>
+            <strong>{current.bossName}</strong>
+          </div>
+        </div>
+        <div className="map-enter">
+          <GameButton variant="cta_primary" width={414} height={100} fontSize={32} onClick={enter}>
+            VÀO TRẬN
+          </GameButton>
+        </div>
+        <div className="map-loot">
+          <span>Thưởng chiến thắng</span>
+          <div key={current.id}>
+            {rewardTypes.map((type) => (
+              <b key={type} title={currencies[type]}>
+                <img src={'/assets/icons/icon_currency_' + type + '.png'} alt={currencies[type]} />
+                {current.rewards[type].toLocaleString('vi-VN')}
+              </b>
+            ))}
+          </div>
+        </div>
+      </footer>
     </div>
   );
-};
+}
